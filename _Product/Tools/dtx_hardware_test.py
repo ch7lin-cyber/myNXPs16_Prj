@@ -103,6 +103,7 @@ class Bench:
         self.results = []
         self.saved = None
         self.mutated = False
+        self.health_observations = []
 
     def read(self, address, count=1):
         return self.client.read_holding_registers(address, count)
@@ -224,7 +225,8 @@ class Bench:
         version = self.read(0x2000, 9)
         check(self.client.read_input_registers(0x2000, 9) == version, 'FC03/04 version mismatch')
         station = self.read(0x1540, 4)
-        serial = self.read(0x1200, 12)
+        # 1208h is a write-only Apply key: a read spanning it is illegal.
+        serial = self.read(0x1200, 8) + [None] + self.read(0x1209, 3)
         check(station[0] in (1, 2) and station[3] == 0, f'Station GPIO not ready: {station}')
         check(station[0] == (station[1] & 1) + 1, f'Station GPIO decode mismatch: {station}')
         check(serial[6] == self.client.slave_id, 'FC0 Active unit ID does not match connected slave')
@@ -416,14 +418,56 @@ class Bench:
         check(self.read(0x1100, 4) == types, 'Invalid sensor FC10 partially applied')
         return 'Illegal values/addresses rejected; invalid FC10 has no partial change'
 
-    def health(self):
+    def capture_health(self):
         faults = self.read(0x4800, 15)
         system = self.read(0x4810, 16)
         lv = self.read(0x1530, 7)
+        records = []
+        def decode(words):
+            code, detail = words[2], words[3]
+            names = {0x0310: 'ADC Communication', 0x0311: 'ADC Integrity',
+                     0x0312: 'ADC Reference', 0x0313: 'ADC Conversion',
+                     0x0314: 'ADC Input Voltage', 0x0315: 'ADC Internal',
+                     0x0316: 'ADC Stale/Offline'}
+            record = dict(code=f'0x{code:04X}', name=names.get(code, 'See firmware FaultCode'),
+                          detail=f'0x{detail:04X}', event_id=u32(words[5:7]),
+                          occurrence_count=u32(words[7:9]))
+            if 0x0310 <= code <= 0x0316:
+                record['device_mask'] = detail & 0xFF
+                record['last_reported_channels'] = [ch for ch in range(4) if detail & (1 << ch)]
+                record['folded_subcause'] = detail >> 8
+            return record
+        if faults[0] and self.saved and not self.args.read_only:
+            # Selector writes only; restore the previous selection even on failure.
+            try:
+                for index in range(min(faults[0], 16)):
+                    self.client.write_single_register(0x4801, index)
+                    records.append(decode(self.read(0x4800, 15)))
+            finally:
+                self.client.write_single_register(0x4801, faults[1])
+        elif faults[0]:
+            records.append(decode(faults))
+        live_adc = []
+        for channel in self.args.channels:
+            words = self.read(adc_diagnostic_address(channel), 4)
+            live_adc.append(dict(channel=channel, initialized=words[0],
+                                 status=words[2], active_fault_categories=words[3]))
+        observation = dict(utc=utc(), faults=faults, fault_records=records,
+                           system=system, low_voltage=lv, current_adc=live_adc,
+                           all_faults_enumerated=bool(self.saved and not self.args.read_only))
+        self.health_observations.append(observation)
+        return observation
+
+    def health(self):
+        observation = self.capture_health()
+        faults, system, lv = (observation[key] for key in ('faults', 'system', 'low_voltage'))
         check(not any(lv[:3]), f'Low voltage active/raw/latched: {lv[:3]}')
         check(system[15] == 0, f'Safety output inhibited; registers={system}')
-        check(faults[0] == 0, f'Active fault count={faults[0]}; fault registers={faults}')
-        return dict(faults=faults, system=system, low_voltage=lv)
+        baseline = self.health_observations[0]['faults'][0]
+        check(faults[0] == 0, f'FaultService active/retained count={faults[0]} (baseline={baseline}); '
+              f'fault_records={observation["fault_records"]}; current_adc={observation["current_adc"]}. '
+              'Current ADC recovery does not automatically clear retained FaultService records.')
+        return observation
 
     def monitor(self):
         start = time.monotonic()
@@ -458,21 +502,25 @@ class Bench:
         self.case('restore.DAC', restore_dac)
         self.case('restore.DO', restore_do)
         for channel in self.args.channels:
-            def restore_temperature(ch=channel):
-                words = self.saved['temperature'][ch]
-                base = 0x1000 + ch * 0x10
-                self.multi(base + 3, words[3:5])
-                self.write(base + 10, words[10])
-                self.multi(base + 7, words[7:9])
-                self.apply_temperature(ch)
-                self.wait_equal(base + 3, words[3:5])
-                self.wait_equal(base + 7, words[7:9])
-                self.wait_equal(base + 10, words[10:11])
-            self.case(f'restore.CH{channel}.temperature', restore_temperature)
+            self.case(f'restore.CH{channel}.temperature', lambda ch=channel: self.restore_temperature(ch))
         for address in RESERVED:
             self.case(f'restore.{address:04X}h',
                       lambda a=address: (self.write(a, self.saved['reserved'][a]),
                                         self.wait_equal(a, [self.saved['reserved'][a]])))
+
+    def restore_temperature(self, channel):
+        words = self.saved['temperature'][channel]
+        base = 0x1000 + channel * 0x10
+        self.multi(base + 3, words[3:5])
+        self.write(base + 10, words[10])
+        # Firmware supports single Sensor Type and CJC writes, or a three-word
+        # Sensor Type+CJC+Apply FC10. A two-word write at +7 is not supported.
+        self.write(base + 7, words[7])
+        self.write(base + 8, words[8])
+        self.apply_temperature(channel)
+        self.wait_equal(base + 3, words[3:5])
+        self.wait_equal(base + 7, words[7:9])
+        self.wait_equal(base + 10, words[10:11])
 
     def run(self):
         self.short_means = {}
@@ -480,6 +528,7 @@ class Bench:
         ready = self.case('snapshot.before_test', self.snapshot)
         self.case('register_map.readable_entries', self.inventory)
         self.case('DI.mask_alias', self.digital_inputs)
+        self.case('health.baseline_observation', self.capture_health)
         if not self.args.read_only and ready:
             try:
                 for ch in self.args.channels:
@@ -531,6 +580,38 @@ def four_codes(text):
     return values
 
 
+def load_restore_report(path):
+    """Validate a previous report before using any of its values for writes."""
+    source = json.loads(path.read_text(encoding='utf-8-sig'))
+    check(source.get('station') in (1, 2), 'Restore report must identify station 1 or 2')
+    state = source.get('original_settings')
+    check(isinstance(state, dict), 'Restore report has no original_settings')
+    def words(values, length):
+        return isinstance(values, list) and len(values) == length and all(
+            type(value) is int and 0 <= value <= 65535 for value in values)
+    temperature = state.get('temperature')
+    check(isinstance(temperature, list) and len(temperature) == 4,
+          'Restore report must contain four temperature channels')
+    for channel in temperature:
+        check(words(channel, 11), 'Invalid temperature register image')
+        constant = float32_from_registers(channel[3:5])
+        check(math.isfinite(constant) and 0 <= constant <= 60, 'Invalid saved filter constant')
+        check(channel[7] in SENSOR_CODES and channel[8] <= 3, 'Invalid saved sensor/CJC')
+        check(-2000 <= signed16(channel[10]) <= 2000, 'Invalid saved CJC offset')
+    check(words(state.get('pwm'), 15) and words(state.get('dac'), 9) and words(state.get('do'), 6),
+          'Invalid output register image')
+    for ch in range(4):
+        period, duty, mode = state['pwm'][ch * 3:ch * 3 + 3]
+        check(10 <= period <= 10000 and duty <= 1000 and mode <= 1, 'Invalid saved PWM configuration')
+    check(state['do'][0] <= 15, 'Invalid saved DO mask')
+    check(isinstance(state.get('reserved'), dict), 'Missing reserved RAM snapshot')
+    reserved = {int(key): value for key, value in state['reserved'].items()}
+    check(set(reserved) == set(RESERVED) and all(type(v) is int and 0 <= v <= 65535 for v in reserved.values()),
+          'Invalid reserved RAM addresses/values')
+    state['reserved'] = reserved
+    return source['station'], state
+
+
 def parser():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--port', required=True, help='DUT COM port, e.g. COM23')
@@ -540,6 +621,8 @@ def parser():
     p.add_argument('--timeout', type=float, default=1.0)
     p.add_argument('--channels', default='0,1,2,3', help='Analog test channels, e.g. 0,1')
     p.add_argument('--read-only', action='store_true', help='No writes; diagnostics only')
+    p.add_argument('--restore-report', type=Path,
+                   help='Restore original_settings from a previous report.json; do not run tests')
     sensor_group = p.add_mutually_exclusive_group()
     sensor_group.add_argument('--all-sensors', dest='all_sensors', action='store_true',
                               help='Exercise all 24 firmware Sensor Type codes (default)')
@@ -599,6 +682,14 @@ def main(argv=None):
         p.error('--ambient must be finite')
     if any(lo > hi for lo, hi in zip(args.dac_min, args.dac_max)):
         p.error('--dac-min must not exceed --dac-max')
+    restore_source = None
+    if args.restore_report:
+        if args.read_only:
+            p.error('--restore-report cannot be combined with --read-only')
+        try:
+            restore_source = load_restore_report(args.restore_report)
+        except (OSError, ValueError, AssertionError, TypeError, KeyError) as exc:
+            p.error(f'Invalid restore report: {exc}')
     folder = args.output_dir / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
     folder.mkdir(parents=True)
     print(f'DTX {args.port} / {args.baud} / {args.mode.upper()}; report: {folder.resolve()}')
@@ -612,7 +703,15 @@ def main(argv=None):
                 client = connect(args, stream)
                 bench = Bench(client, args)
                 report['station'] = client.slave_id
-                bench.run()
+                if restore_source:
+                    station, state = restore_source
+                    check(client.slave_id == station, 'Connected station differs from saved restore report')
+                    check(bench.case('restore_report.target_identity', bench.identity), 'Target identity check failed')
+                    bench.saved, bench.mutated = state, True
+                    bench.restore()
+                    bench.case('health.after_report_restore', bench.capture_health)
+                else:
+                    bench.run()
             finally:
                 if client:
                     client.close()
@@ -628,6 +727,7 @@ def main(argv=None):
             report['results'] = bench.results
             report['register_inventory'] = getattr(bench, 'inventory_data', {})
             report['original_settings'] = bench.saved
+            report['health_observations'] = bench.health_observations
         report['finished_utc'] = utc()
         report['counts'] = dict(Counter(row['status'] for row in report['results']))
         report['exit_code'] = exit_code

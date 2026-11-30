@@ -115,6 +115,18 @@ TC 接頭短接時差動輸入接近 0 mV，啟用 CJC 後 PV 應接近冷端溫
 
 ## 報告與退出碼
 
+身分檢查會分段讀取 `1200h..1207h`、`1209h..120Bh`，跳過只能寫入的
+`1208h` Apply Key。報告 serial 陣列的第 8 個 offset 以 `null` 表示未讀取。
+溫度還原使用 Sensor Type／CJC 的個別 FC06 暫存寫入，再送該通道 Apply；
+不使用韌體不支援的 `1007h` 起兩個 registers 的 FC10。
+
+每次測試前會記錄 `health.baseline_observation`，並在 `health_observations` 保存
+FaultService 記錄及當下 ADC active fault categories。一般測試可用 `4801h` selector
+列舉 fault（讀完會還原 selector）；`--read-only` 僅讀目前選定項目。
+FaultService 的 retained/active 記錄與 ADC 即時異常是不同狀態；即時 ADC 恢復為 0
+不表示 FaultService 的記錄已清除。有 retained fault 時仍判定 health FAIL，
+並顯示 baseline 數量，不自動清除或把 FAIL 改成 PASS。
+
 - `results.csv`：Excel 可讀的 UTF-8 BOM 測項表，PASS／FAIL／ERROR／SKIP 與量測值。
 - `report.json`：參數、站號、原設定、測試細節、完整 register inventory 與摘要。
 - `transactions.jsonl`：每筆 request PDU、response 或 error 與 UTC 時間，逐筆 flush。
@@ -143,6 +155,21 @@ TC 接頭短接時差動輸入接近 0 mV，啟用 CJC 後 PV 應接近冷端溫
 工具可以還原原始 Active 值，但無法還原外部主站執行前未公開的 Pending 暫存內容。
 正常例外或一次 Ctrl+C 會進入還原；拔線、斷電、強制結束程序或第二次中斷可能使還原未完成，
 此時請依 `report.json` 的原始設定與 cleanup 結果處理。預設會保留測試後的 fault/event 記錄供除錯。
+
+## 從舊報告補做設定還原
+
+若舊工具的還原失敗，可使用原本報告中的 `original_settings` 補做還原，
+不用重新跑完整測試。例如：
+
+```powershell
+python _Product\Tools\dtx_hardware_test.py --port COM8 --slave 1 --restore-report "dtx_test_reports\原測試時間資料夾\report.json"
+```
+
+這個模式會驗證報告數值、固定 register 範圍與站號，再還原輸出及指定通道的設定，
+建立新報告。請選擇正確裝置的報告；站號相同並不能證明是同一塊實體板。
+它不清除 fault，也不判定還原後接線是否符合原始 Sensor Type。
+例如原 CH0=113（Pt100），還原後保持 TC 接頭短接可能再次出現量測錯誤，
+這不代表設定還原失敗。`--restore-report` 不可與 `--read-only` 同時使用。
 
 ## 離線回歸
 
