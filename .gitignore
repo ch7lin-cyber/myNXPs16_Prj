@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 calys_results/
 calys1500_ports.json
+dtx_test_reports/

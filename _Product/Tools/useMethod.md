@@ -203,3 +203,16 @@ DUT 新增每通道來源：0 關閉、1 內部 TMP20（預設，CH0/1→CJC_0�
 銅線十點測試需同時設 CALYS `--cjc DIS` 與 DUT source=0；恢復感測器量測時設 DUT source=1。外部模式尚無資料來源，選到會回 CJC 無效 (9)，不使用 TMP20 替代。
 
 操作、NVM 相容性與驗證狀態見 [CjcSourceSelection.md](../Docs/CjcSourceSelection.md).
+
+## DTX 燒錄後整體測試
+
+`branch10_DTX` 可執行：
+
+```powershell
+python _Product\Tools\dtx_hardware_test.py --port COM23
+```
+
+預設 921600 baud，探測站號 1／2，四路短接 TC 測試、CJC 開關、Sensor Type、
+PWM／DAC／DO、register 邊界及設定還原。輸出會實際切換；
+只讀檢查加 `--read-only`。完整參數與測試界限見
+[`DTX_HARDWARE_TEST.md`](../Docs/DTX_HARDWARE_TEST.md)。
