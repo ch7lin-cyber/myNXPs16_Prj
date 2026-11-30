@@ -15,6 +15,24 @@ import modbus_rtu_test_menu as menu
 
 
 class RegisterMapTests(unittest.TestCase):
+    def test_immediate_sensor_type_aliases_and_baud_defaults(self):
+        with (PRODUCT / 'RegisterMap/register_map.csv').open(newline='') as source:
+            rows = {int(row['ModbusAddress'], 16): row for row in csv.DictReader(source)}
+        for channel in range(4):
+            alias = rows[0x1100 + channel]
+            canonical = rows[0x1007 + channel * 0x10]
+            self.assertEqual(alias['Access'], 'R/W')
+            self.assertEqual(alias['ApplyPolicy'], 'Immediate')
+            self.assertEqual(alias['RegisterCount'], '1')
+            self.assertEqual(alias['RangeEnumeration'], canonical['RangeEnumeration'])
+            self.assertEqual(alias['NvmFieldId'], canonical['NvmFieldId'])
+            self.assertEqual(alias['DefaultValue'], canonical['DefaultValue'])
+            self.assertEqual(canonical['ApplyPolicy'], 'ApplyKey')
+        self.assertEqual(menu.DEFAULT_BAUD_RATE, 921600)
+        for address in (0x1200, 0x1210):
+            self.assertEqual(rows[address]['DefaultValue'], '7')
+            self.assertIn('7=921600', rows[address]['RangeEnumeration'])
+
     def test_firmware_csv_and_tools_diagnostic_blocks(self):
         header = (PRODUCT / 'Source/L03_System/product_modbus_register_adapter.h').read_text()
         with (PRODUCT / 'RegisterMap/register_map.csv').open(newline='') as source:

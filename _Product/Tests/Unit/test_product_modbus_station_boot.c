@@ -59,6 +59,8 @@ int main(void)
         assert(initialized[0].unit_id == ((raw & 1U) + 1U));
         assert(s_modbus.slave.unit_address == initialized[0].unit_id);
         assert(initialized[1].unit_id == PRODUCT_MODBUS_FC1_LOCAL_UNIT_ADDRESS);
+        assert(initialized[0].serial.line.baud_rate == 921600UL);
+        assert(initialized[1].serial.line.baud_rate == 921600UL);
         /* PIN0 changes during operation must not change the active station. */
         raw ^= 1U;
         ProductRotarySwitchDriver_Process();

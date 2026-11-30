@@ -16,7 +16,7 @@ python _Product/Tools/calys1500_loop_test.py --calys-port COM20 --dut-port COM8 
 `--cjc DIS` 適用目前的銅線電勢測試，只關閉 CALYS TC 輸出端 CJC，不會關閉 DUT CJC。
 完整 Windows 啟動指令及兩支工具的參數見 [Tools/useMethod.md](../Tools/useMethod.md)。
 請將 `calys1500_loop_test.py`、`calys1500_protocol.py`、`calys1500_expected.py` 與 `modbus_rtu_test_menu.py` 放在同一個 Tools 目錄。
-CALYS 固定 115200、8N1、無流量控制；DUT 預設 Modbus RTU、115200、8N1、slave 2。
+CALYS 固定 115200、8N1、無流量控制；DUT 預設 Modbus RTU、921600、8N1、slave 2。
 DUT 可用 `--dut-baud`、`--slave` 修改。兩台設備必須使用不同 port。
 DUT 回應 timeout 預設 2 秒（`--dut-timeout`）；CALYS 工具每次 DUT 呼叫前預設等待 50 ms
 （`--dut-request-delay`），共用 RTU client 另固定等待 50 ms，因此預設合計約 100 ms。讀取若遇到 timeout、不完整封包或 CRC 錯誤，
@@ -188,7 +188,7 @@ DUT `input_error != 61` 的測試點仍保留讀值，但標示為輸入異常�
 ## RTU 診斷工具
 
 ```powershell
-python D:\Python\pyTestCode\NXP\myNXPs16_Prj\_Product\Tools\modbus_rtu_test_menu.py --port COM8 --slave 2 --baud 115200 --timeout 3
+python D:\Python\pyTestCode\NXP\myNXPs16_Prj\_Product\Tools\modbus_rtu_test_menu.py --port COM8 --slave 2 --baud 921600 --timeout 3
 ```
 
 每筆請求送出前固定等待 50 ms；RTU 工具預設 timeout=1 秒，上例設為 3 秒。

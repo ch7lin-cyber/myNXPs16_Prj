@@ -238,6 +238,10 @@ typedef struct _product_low_voltage_monitor
 #define PRODUCT_MODBUS_DIAGNOSTICS_CLEAR_KEY_ADDRESS \
     PRODUCT_MODBUS_DIAGNOSTICS_RESET_KEY_ADDRESS
 
+/* Immediate Sensor Type aliases for CH0..CH3. No separate Apply key. */
+#define PRODUCT_MODBUS_SENSOR_TYPE_IMMEDIATE_BASE_ADDRESS (0x1100U)
+#define PRODUCT_MODBUS_SENSOR_TYPE_IMMEDIATE_LAST_ADDRESS (0x1103U)
+
 /* DTX immediate compatibility window. PV is signed int16 in 0.1 units. */
 #define PRODUCT_MODBUS_DTX_BASE_ADDRESS (0x4908U)
 #define PRODUCT_MODBUS_DTX_LAST_ADDRESS (0x491FU)

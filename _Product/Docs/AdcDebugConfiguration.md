@@ -37,7 +37,7 @@ MCUXpresso memory usage 為準。
 `modbus_rtu_test_menu.py` 每筆請求送出前固定等待 50 ms，以便 RS-485 slave 完成回覆與恢復接收。預設 timeout=1 秒，可用 `--timeout 3` 做對照。加入間隔不代表 MCU 通訊問題已完成定位。
 
 ```powershell
-python D:\Python\pyTestCode\NXP\myNXPs16_Prj\_Product\Tools\modbus_rtu_test_menu.py --port COM8 --slave 2 --baud 115200 --timeout 3
+python D:\Python\pyTestCode\NXP\myNXPs16_Prj\_Product\Tools\modbus_rtu_test_menu.py --port COM8 --slave 2 --baud 921600 --timeout 3
 ```
 
 CALYS 工具的 DUT wrapper 另預設等待 50 ms，搭配共用 client 合計約 100 ms，並對可重試的讀取錯誤重試。請避免兩支工具同時開啟 COM8。

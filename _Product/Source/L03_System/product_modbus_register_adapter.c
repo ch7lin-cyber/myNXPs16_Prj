@@ -1235,6 +1235,19 @@ static bool BuildRotarySwitchImage(uint16_t *registers)
     return true;
 }
 
+static bool IsImmediateSensorTypeAddress(uint16_t address)
+{
+    return (address >= PRODUCT_MODBUS_SENSOR_TYPE_IMMEDIATE_BASE_ADDRESS) &&
+           (address <= PRODUCT_MODBUS_SENSOR_TYPE_IMMEDIATE_LAST_ADDRESS);
+}
+
+static bool IsImmediateSensorTypeRange(uint16_t address, uint16_t quantity)
+{
+    return IsImmediateSensorTypeAddress(address) && (quantity != 0U) &&
+        (((uint32_t)address + quantity - 1U) <=
+         PRODUCT_MODBUS_SENSOR_TYPE_IMMEDIATE_LAST_ADDRESS);
+}
+
 /* The compatibility window is an alternate representation of active values. */
 static bool IsDtxAddress(uint16_t address)
 {
@@ -1322,6 +1335,19 @@ static ModbusExceptionCode_t ReadRegisters(
     if ((registerContext == NULL) || (values == NULL))
     {
         return MODBUS_EXCEPTION_SERVER_DEVICE_FAILURE;
+    }
+
+    if (IsImmediateSensorTypeAddress(starting_address))
+    {
+        if (!IsImmediateSensorTypeRange(starting_address, quantity))
+            return MODBUS_EXCEPTION_ILLEGAL_DATA_ADDRESS;
+        for (index = 0U; index < quantity; index++)
+        {
+            uint8_t channel = (uint8_t)(starting_address + index -
+                PRODUCT_MODBUS_SENSOR_TYPE_IMMEDIATE_BASE_ADDRESS);
+            values[index] = registerContext->activeConfig[channel].sensorType;
+        }
+        return MODBUS_EXCEPTION_NONE;
     }
 
     if (IsDtxAddress(starting_address))
@@ -1703,6 +1729,69 @@ static ModbusExceptionCode_t ApplyPendingConfiguration(
     }
 
     registerContext->pendingDirty[channel] = false;
+    return MODBUS_EXCEPTION_NONE;
+}
+
+static ModbusExceptionCode_t WriteImmediateSensorTypes(
+    product_modbus_register_context_t *ctx, uint16_t address,
+    const uint16_t *values, uint16_t quantity)
+{
+    uint16_t index;
+    if (!IsImmediateSensorTypeRange(address, quantity))
+        return MODBUS_EXCEPTION_ILLEGAL_DATA_ADDRESS;
+
+    /* Validate every requested channel before emitting any configuration event.
+     * Events have independent per-channel slots and are consumed in foreground. */
+    for (index = 0U; index < quantity; index++)
+    {
+        if (!IsSensorTypeValid(values[index]))
+            return MODBUS_EXCEPTION_ILLEGAL_DATA_VALUE;
+    }
+    for (index = 0U; index < quantity; index++)
+    {
+        uint8_t channel = (uint8_t)(address + index -
+            PRODUCT_MODBUS_SENSOR_TYPE_IMMEDIATE_BASE_ADDRESS);
+        const product_temperature_input_config_t *active = &ctx->activeConfig[channel];
+        EventTemperatureInputConfiguration_t candidate;
+        float minimum, maximum;
+        bool enabled;
+        if ((values[index] != active->sensorType) &&
+            EventService_IsTemperatureInputConfigurationChangedPending(channel))
+            return MODBUS_EXCEPTION_SERVER_DEVICE_FAILURE;
+        candidate.filter_time_constant_seconds = active->filterTimeConstantSeconds;
+        candidate.sensor_type = values[index];
+        candidate.cjc_source = active->cjcSource;
+        candidate.cjc_offset_centi_c = active->cjcOffsetCentiC;
+        if (!ProductTemperatureRangeResolver_Resolve(
+                &candidate, &minimum, &maximum, &enabled, NULL) ||
+            (enabled && !(minimum <= maximum)))
+            return MODBUS_EXCEPTION_ILLEGAL_DATA_VALUE;
+    }
+    for (index = 0U; index < quantity; index++)
+    {
+        uint8_t channel = (uint8_t)(address + index -
+            PRODUCT_MODBUS_SENSOR_TYPE_IMMEDIATE_BASE_ADDRESS);
+        product_temperature_input_config_t saved = ctx->pendingConfig[channel];
+        bool savedDirty = ctx->pendingDirty[channel];
+        ModbusExceptionCode_t result;
+
+        /* Apply only this Sensor Type, preserving staged filter/CJC settings. */
+        ctx->pendingConfig[channel] = ctx->activeConfig[channel];
+        ctx->pendingConfig[channel].sensorType = values[index];
+        ctx->pendingDirty[channel] = true;
+        result = ApplyPendingConfiguration(ctx, channel, PRODUCT_MODBUS_APPLY_KEY_VALUE);
+        ctx->pendingConfig[channel] = saved;
+        if (result != MODBUS_EXCEPTION_NONE)
+        {
+            ctx->pendingDirty[channel] = savedDirty;
+            return result;
+        }
+        ctx->pendingConfig[channel].sensorType = values[index];
+        ctx->pendingDirty[channel] =
+            (saved.filterTimeConstantSeconds != ctx->activeConfig[channel].filterTimeConstantSeconds) ||
+            (saved.cjcSource != ctx->activeConfig[channel].cjcSource) ||
+            (saved.cjcOffsetCentiC != ctx->activeConfig[channel].cjcOffsetCentiC);
+    }
     return MODBUS_EXCEPTION_NONE;
 }
 
@@ -2209,6 +2298,9 @@ static ModbusExceptionCode_t WriteSingleRegister(
         return MODBUS_EXCEPTION_SERVER_DEVICE_FAILURE;
     }
 
+    if (IsImmediateSensorTypeAddress(address))
+        return WriteImmediateSensorTypes(registerContext, address, &value, 1U);
+
     if (IsDtxAddress(address))
         return WriteDtxRegisters(registerContext, address, &value, 1U);
 
@@ -2382,6 +2474,9 @@ static ModbusExceptionCode_t WriteMultipleRegisters(
     {
         return MODBUS_EXCEPTION_SERVER_DEVICE_FAILURE;
     }
+
+    if (IsImmediateSensorTypeAddress(starting_address))
+        return WriteImmediateSensorTypes(registerContext, starting_address, values, quantity);
 
     if (IsDtxAddress(starting_address))
         return WriteDtxRegisters(registerContext, starting_address, values, quantity);

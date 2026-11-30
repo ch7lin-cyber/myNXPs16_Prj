@@ -1429,7 +1429,7 @@
                         <struct name="usartConfig">
                            <setting name="clockSource" value="FXCOMFunctionClock"/>
                            <setting name="clockSourceFreq" value="BOARD_BootClockPLL150M"/>
-                           <setting name="baudRate_Bps" value="115200"/>
+                           <setting name="baudRate_Bps" value="921600"/>
                            <setting name="syncMode" value="kUSART_SyncModeDisabled"/>
                            <setting name="parityMode" value="kUSART_ParityDisabled"/>
                            <setting name="stopBitCount" value="kUSART_OneStopBit"/>
@@ -1480,7 +1480,7 @@
                         <struct name="usartConfig">
                            <setting name="clockSource" value="FXCOMFunctionClock"/>
                            <setting name="clockSourceFreq" value="BOARD_BootClockPLL150M"/>
-                           <setting name="baudRate_Bps" value="115200"/>
+                           <setting name="baudRate_Bps" value="921600"/>
                            <setting name="syncMode" value="kUSART_SyncModeDisabled"/>
                            <setting name="parityMode" value="kUSART_ParityDisabled"/>
                            <setting name="stopBitCount" value="kUSART_OneStopBit"/>

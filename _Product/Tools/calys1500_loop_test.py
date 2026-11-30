@@ -226,7 +226,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--calys-port")
     parser.add_argument("--dut-port")
-    parser.add_argument("--dut-baud", type=int, default=115200)
+    parser.add_argument("--dut-baud", type=int, default=921600)
     parser.add_argument("--dut-timeout", type=positive, default=2.0)
     parser.add_argument("--dut-read-retries", type=retry_count, default=2)
     parser.add_argument("--dut-request-delay", type=nonnegative, default=0.05)

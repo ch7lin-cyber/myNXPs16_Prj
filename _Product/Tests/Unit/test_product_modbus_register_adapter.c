@@ -1630,6 +1630,104 @@ static void TestDtxMvDacMapping(void)
     assert(g_dacDriver[0].code == expected[0][2]); /* Period only does not alter DAC. */
 }
 
+static void AcknowledgeSensorEvent(uint8_t channel)
+{
+    TemperatureInputConfigurationChangedEvent_t event;
+    assert(EventService_GetTemperatureInputConfigurationChanged(channel, &event));
+    assert(EventService_Acknowledge(event.event_id, EVENT_ACK_TEMPERATURE_INPUT_REQUIRED_DEFAULT));
+}
+
+static void TestImmediateSensorTypes(void)
+{
+    ModbusSlaveRegisterInterface_t iface;
+    const product_temperature_input_config_t defaults = {
+        .filterTimeConstantSeconds = 0.5F, .sensorType = 48U,
+        .cjcSource = 1U, .cjcOffsetCentiC = 0};
+    const uint16_t filter[2] = {0x4000U, 0U}; /* 2.0 seconds */
+    uint16_t values[4] = {48U, 48U, 48U, 48U};
+    uint16_t before[4], readback[4], canonical;
+    product_temperature_input_config_t active, pending;
+    TemperatureInputConfigurationChangedEvent_t event;
+    uint8_t channel;
+    assert(EventService_Initialize(EVENT_ACK_SERIAL_REQUIRED_DEFAULT));
+    ProductModbusRegisterAdapter_GetInterface(&iface);
+    for (channel = 0U; channel < 4U; channel++)
+        assert(ProductModbusRegisterAdapter_RestoreTemperatureInputConfigForChannel(channel, &defaults, 1U));
+    assert(iface.read_holding_registers(iface.context, 0x1100U, 4U, readback) == MODBUS_EXCEPTION_NONE);
+    assert(memcmp(values, readback, sizeof(values)) == 0);
+
+    /* FC06 immediately promotes the type and publishes the normal consumer event. */
+    assert(iface.write_single_register(iface.context, 0x1100U, 113U) == MODBUS_EXCEPTION_NONE);
+    assert(iface.read_input_registers(iface.context, 0x1100U, 1U, readback) == MODBUS_EXCEPTION_NONE);
+    assert(readback[0] == 113U);
+    assert(iface.read_holding_registers(iface.context, 0x1007U, 1U, &canonical) == MODBUS_EXCEPTION_NONE);
+    assert(canonical == 113U);
+    assert(EventService_GetTemperatureInputConfigurationChanged(0U, &event));
+    assert(event.changed_mask == EVENT_TEMPERATURE_INPUT_CHANGE_SENSOR_TYPE);
+    assert(event.old_configuration.sensor_type == 48U && event.new_configuration.sensor_type == 113U);
+    assert(event.required_ack_mask == EVENT_ACK_TEMPERATURE_INPUT_REQUIRED_DEFAULT);
+    AcknowledgeSensorEvent(0U);
+    assert(iface.write_single_register(iface.context, 0x1100U, 113U) == MODBUS_EXCEPTION_NONE);
+    assert(!EventService_IsTemperatureInputConfigurationChangedPending(0U));
+    assert(ProductModbusRegisterAdapter_GetTemperatureInputConfigurationRevisionForChannel(0U) == 2U);
+
+    /* A direct type change must not apply an unrelated staged filter/CJC or
+     * leave a stale staged Sensor Type that reverts the direct command later. */
+    assert(iface.write_multiple_registers(iface.context, 0x1003U, filter, 2U) == MODBUS_EXCEPTION_NONE);
+    assert(iface.write_single_register(iface.context, 0x1008U, 0U) == MODBUS_EXCEPTION_NONE);
+    assert(iface.write_single_register(iface.context, 0x100AU, 50U) == MODBUS_EXCEPTION_NONE);
+    assert(iface.write_single_register(iface.context, 0x1007U, 62U) == MODBUS_EXCEPTION_NONE);
+    assert(iface.write_single_register(iface.context, 0x1100U, 122U) == MODBUS_EXCEPTION_NONE);
+    assert(ProductModbusRegisterAdapter_GetTemperatureInputConfigForChannel(0U, &active));
+    assert(ProductModbusRegisterAdapter_GetPendingTemperatureInputConfigForChannel(0U, &pending));
+    assert(active.sensorType == 122U && active.filterTimeConstantSeconds == 0.5F);
+    assert(active.cjcSource == 1U && active.cjcOffsetCentiC == 0);
+    assert(pending.sensorType == 122U && pending.filterTimeConstantSeconds == 2.0F);
+    assert(pending.cjcSource == 0U && pending.cjcOffsetCentiC == 50);
+    assert(ProductModbusRegisterAdapter_HasPendingTemperatureInputConfigForChannel(0U));
+    assert(EventService_GetTemperatureInputConfigurationChanged(0U, &event));
+    assert(event.changed_mask == EVENT_TEMPERATURE_INPUT_CHANGE_SENSOR_TYPE);
+    AcknowledgeSensorEvent(0U);
+    assert(iface.write_single_register(iface.context, 0x1009U, PRODUCT_MODBUS_APPLY_KEY_VALUE) == MODBUS_EXCEPTION_NONE);
+    AcknowledgeSensorEvent(0U);
+    assert(ProductModbusRegisterAdapter_GetTemperatureInputConfigForChannel(0U, &active));
+    assert(active.sensorType == 122U && active.filterTimeConstantSeconds == 2.0F);
+    assert(active.cjcSource == 0U && active.cjcOffsetCentiC == 50);
+
+    assert(iface.read_holding_registers(iface.context, 0x1100U, 4U, before) == MODBUS_EXCEPTION_NONE);
+    values[0] = 48U; values[1] = 113U; values[2] = 121U; values[3] = 95U;
+    assert(iface.write_multiple_registers(iface.context, 0x1100U, values, 4U) == MODBUS_EXCEPTION_ILLEGAL_DATA_VALUE);
+    assert(iface.read_holding_registers(iface.context, 0x1100U, 4U, readback) == MODBUS_EXCEPTION_NONE);
+    assert(memcmp(before, readback, sizeof(before)) == 0);
+    for (channel = 0U; channel < 4U; channel++)
+        assert(!EventService_IsTemperatureInputConfigurationChangedPending(channel));
+
+    /* A busy later channel must reject FC10 before earlier channels change. */
+    assert(iface.write_single_register(iface.context, 0x1103U, 62U) == MODBUS_EXCEPTION_NONE);
+    assert(iface.read_holding_registers(iface.context, 0x1100U, 4U, before) == MODBUS_EXCEPTION_NONE);
+    values[3] = 124U;
+    assert(iface.write_multiple_registers(iface.context, 0x1100U, values, 4U) == MODBUS_EXCEPTION_SERVER_DEVICE_FAILURE);
+    assert(iface.read_holding_registers(iface.context, 0x1100U, 4U, readback) == MODBUS_EXCEPTION_NONE);
+    assert(memcmp(before, readback, sizeof(before)) == 0);
+    AcknowledgeSensorEvent(3U);
+    assert(iface.write_multiple_registers(iface.context, 0x1100U, values, 4U) == MODBUS_EXCEPTION_NONE);
+    assert(iface.read_input_registers(iface.context, 0x1100U, 4U, readback) == MODBUS_EXCEPTION_NONE);
+    assert(memcmp(values, readback, sizeof(values)) == 0);
+    for (channel = 0U; channel < 4U; channel++)
+    {
+        assert(iface.read_holding_registers(iface.context, (uint16_t)(0x1007U + channel * 0x10U), 1U, &canonical) == MODBUS_EXCEPTION_NONE);
+        assert(canonical == values[channel]);
+        assert(EventService_GetTemperatureInputConfigurationChanged(channel, &event));
+        assert(event.new_configuration.sensor_type == values[channel]);
+        AcknowledgeSensorEvent(channel);
+    }
+    assert(iface.write_single_register(iface.context, 0x1100U, 95U) == MODBUS_EXCEPTION_ILLEGAL_DATA_VALUE);
+    assert(iface.read_holding_registers(iface.context, 0x1103U, 2U, readback) == MODBUS_EXCEPTION_ILLEGAL_DATA_ADDRESS);
+    assert(iface.write_multiple_registers(iface.context, 0x1103U, values, 2U) == MODBUS_EXCEPTION_ILLEGAL_DATA_ADDRESS);
+    assert(iface.write_multiple_registers(iface.context, 0x1100U, values, 0U) == MODBUS_EXCEPTION_ILLEGAL_DATA_ADDRESS);
+    assert(iface.write_multiple_registers(iface.context, 0x1100U, values, 0xFFFFU) == MODBUS_EXCEPTION_ILLEGAL_DATA_ADDRESS);
+}
+
 int main(void)
 {
     static const HalPwmDriverOps_t pwmOps =
@@ -1706,6 +1804,7 @@ int main(void)
     TestLowVoltageRegisters();
     TestDtxCompatibilityRegisters();
     TestDtxMvDacMapping();
+    TestImmediateSensorTypes();
     return 0;
 }
 

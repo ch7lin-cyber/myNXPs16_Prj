@@ -3,7 +3,7 @@
 
 Default communication settings:
     Slave address: 2
-    Baud rate:     115200
+    Baud rate:     921600
     Data format:   RTU 8N1 / ASCII 7E1 (overridable)
     Request delay: 50 ms before each request
 
@@ -33,7 +33,7 @@ except ImportError as exc:
 
 
 DEFAULT_SLAVE_ID = 2
-DEFAULT_BAUD_RATE = 115200
+DEFAULT_BAUD_RATE = 921600
 DEFAULT_TIMEOUT_SECONDS = 1.0
 DEFAULT_REQUEST_DELAY_SECONDS = 0.05
 DEFAULT_CONTINUOUS_READ_INTERVAL_SECONDS = 1.0

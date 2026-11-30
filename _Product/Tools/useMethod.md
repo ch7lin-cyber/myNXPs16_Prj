@@ -56,7 +56,7 @@ python D:\Python\pyTestCode\NXP\myNXPs16_Prj\_Product\Tools\calys1500_loop_test.
 | 參數 | 預設值 | 作用 |
 |---|---:|---|
 | `--slave` | 2 | DUT Modbus 站號 |
-| `--dut-baud` | 115200 | DUT baud rate；格式為 8N1 |
+| `--dut-baud` | 921600 | DUT baud rate；格式為 8N1 |
 | `--dut-timeout` | 2 秒 | DUT 讀寫回覆逾時 |
 | `--dut-read-retries` | 2 | 可重試的讀取通訊錯誤之額外重試次數；不重試寫入／Apply |
 | `--dut-request-delay` | 0.05 秒 | CALYS 工具對 DUT 呼叫前的額外等待 |
@@ -104,7 +104,7 @@ q 結束
 ## 3. Modbus RTU/ASCII 診斷工具
 
 ```powershell
-python D:\Python\pyTestCode\NXP\myNXPs16_Prj\_Product\Tools\modbus_rtu_test_menu.py --port COM8 --slave 2 --baud 115200 --timeout 3
+python D:\Python\pyTestCode\NXP\myNXPs16_Prj\_Product\Tools\modbus_rtu_test_menu.py --port COM8 --slave 2 --baud 921600 --timeout 3
 ```
 
 | 參數 | 作用 |
@@ -115,13 +115,13 @@ python D:\Python\pyTestCode\NXP\myNXPs16_Prj\_Product\Tools\modbus_rtu_test_menu
 | `--bytesize 7` / `8` | 資料位元；RTU 預設 8，ASCII 預設 7 |
 | `--parity N` / `E` / `O` | 同位檢查；RTU 預設 N，ASCII 預設 E |
 | `--stopbits 1` / `2` | 停止位元；預設 1 |
-| `--baud 115200` | Baud rate |
+| `--baud 921600` | Baud rate |
 | `--timeout 3` | 回覆逾時 3 秒；未指定時預設 1 秒 |
 
 ASCII 範例（7E1）：
 
 ```powershell
-python modbus_rtu_test_menu.py --port COM8 --slave 2 --baud 115200 --mode ascii --timeout 3
+python modbus_rtu_test_menu.py --port COM8 --slave 2 --baud 921600 --mode ascii --timeout 3
 ```
 
 RTU 預設 8N1，ASCII 預設 7E1；可用上述參數覆寫，必須與 DUT 的協定及 UART 格式一致。選擇工具模式不會自動切換 MCU 協定。ASCII 使用冒號、HEX 字元、LRC 與 CRLF；RTU 使用 CRC。兩種模式共用診斷與 FC03/06/10 讀寫功能。為相容現有 CALYS 工具匯入，保留檔名 `modbus_rtu_test_menu.py`。

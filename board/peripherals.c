@@ -479,7 +479,7 @@ instance:
     - usartConfig:
       - clockSource: 'FXCOMFunctionClock'
       - clockSourceFreq: 'BOARD_BootClockPLL150M'
-      - baudRate_Bps: '115200'
+      - baudRate_Bps: '921600'
       - syncMode: 'kUSART_SyncModeDisabled'
       - parityMode: 'kUSART_ParityDisabled'
       - stopBitCount: 'kUSART_OneStopBit'
@@ -500,7 +500,7 @@ instance:
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
 /* clang-format on */
 const usart_config_t UART0_FC0_config = {
-  .baudRate_Bps = 115200UL,
+  .baudRate_Bps = 921600UL,
   .syncMode = kUSART_SyncModeDisabled,
   .parityMode = kUSART_ParityDisabled,
   .stopBitCount = kUSART_OneStopBit,
@@ -571,7 +571,7 @@ instance:
     - usartConfig:
       - clockSource: 'FXCOMFunctionClock'
       - clockSourceFreq: 'BOARD_BootClockPLL150M'
-      - baudRate_Bps: '115200'
+      - baudRate_Bps: '921600'
       - syncMode: 'kUSART_SyncModeDisabled'
       - parityMode: 'kUSART_ParityDisabled'
       - stopBitCount: 'kUSART_OneStopBit'
@@ -592,7 +592,7 @@ instance:
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
 /* clang-format on */
 const usart_config_t UART1_FC1_config = {
-  .baudRate_Bps = 115200UL,
+  .baudRate_Bps = 921600UL,
   .syncMode = kUSART_SyncModeDisabled,
   .parityMode = kUSART_ParityDisabled,
   .stopBitCount = kUSART_OneStopBit,

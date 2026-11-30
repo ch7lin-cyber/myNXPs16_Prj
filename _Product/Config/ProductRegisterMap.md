@@ -28,6 +28,32 @@ codes, and hardware input states remain runtime-only.
 
 ## Four-channel temperature input configuration
 
+`1100h..1103h` are read/write Sensor Type aliases for CH0..CH3. Reads return
+the Active type; FC06/FC10 writes validate the enumeration and automatically
+apply only the addressed Sensor Type fields, without a separate Apply key.
+They use the normal configuration event path for ADC, Alarm/Safety and NVM;
+hardware reconfiguration and NVM completion occur when those consumers run.
+Other staged filter/CJC settings remain Pending. The same Sensor Type is synced
+in Active and Pending so a later canonical Apply cannot restore a stale type.
+FC10 prevalidates all types, ranges and per-channel event availability before
+changing any channel. Invalid values return 03; a previous configuration event
+still awaiting acknowledgment returns 04. Rewriting an unchanged type does not
+raise a new event or increment its revision.
+
+| Immediate address | Channel | Canonical Sensor Type | Apply required |
+|---|---|---|---|
+| `1100h` | CH0 | `1007h` | No |
+| `1101h` | CH1 | `1017h` | No |
+| `1102h` | CH2 | `1027h` | No |
+| `1103h` | CH3 | `1037h` | No |
+
+For example, writing decimal `48` selects TC-K and decimal `113` selects Pt100.
+Canonical `1007h/1017h/1027h/1037h` writes still require their channel Apply key.
+
+The default USART/RS-485 baud rate is now **921600**. MEX, generated USART
+initializers, debug console and DUT Python tool defaults use that rate.
+CALYS1500 itself retains its separate 115200-baud link.
+
 Each AD7124 has an independent 10-register block. The offsets are identical:
 
 | Input | Register block | Sensor Type | CJC source | Apply Key |
