@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1430" viewBox="0 0 2100 1430">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="59.099999999999994" font-family="Noto Sans CJK TC,sans-serif" font-size="34" fill="#16364B">L05 應用接線：PV → Controller → PWM；PV → Alarm → Logic → DO</text>
+<text x="40" y="100.6" font-family="Noto Sans CJK TC,sans-serif" font-size="24" fill="#5366AB">實線＝運算資料；藍色虛線＝來源量程／世代中繼資料，只在 L05 驗證，不是新增 L04 引腳。</text>
+<rect x="40" y="260" width="350" height="490" fill="#EDF6F8" stroke="#9CBFC9" stroke-width="2"/><rect x="40" y="260" width="350" height="52" fill="#16364B"/>
+<text x="56" y="296.9" font-family="Noto Sans CJK TC,sans-serif" font-size="26" fill="white">SVC_ANALOG_INPUT</text>
+<text x="62" y="356.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">PV</text>
+<circle cx="390" cy="355" r="5" fill="#00778A"/>
+<text x="280" y="350.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A"></text>
+<text x="62" y="421.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">VALID／QUALITY</text>
+<circle cx="390" cy="420" r="5" fill="#00778A"/>
+<text x="280" y="415.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A"></text>
+<text x="62" y="486.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">PV_MIN／PV_MAX</text>
+<circle cx="390" cy="485" r="5" fill="#00778A"/>
+<text x="280" y="480.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A"></text>
+<text x="62" y="551.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">TIME／SEQUENCE</text>
+<circle cx="390" cy="550" r="5" fill="#00778A"/>
+<text x="280" y="545.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A"></text>
+<text x="62" y="616.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">CONFIG／QUALITY_REV</text>
+<circle cx="390" cy="615" r="5" fill="#00778A"/>
+<text x="280" y="610.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A"></text>
+<text x="62" y="705.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#16364B">輸出為完整 Snapshot</text>
+<rect x="690" y="150" width="660" height="400" fill="#F2F5FC" stroke="#9CBFC9" stroke-width="2"/><rect x="690" y="150" width="660" height="52" fill="#5366AB"/>
+<text x="706" y="186.9" font-family="Noto Sans CJK TC,sans-serif" font-size="26" fill="white">APP_CONTROL_LOOP（L05）</text>
+<rect x="870" y="250" width="300" height="185" fill="#EDF6F8" stroke="#9CBFC9" stroke-width="2"/><rect x="870" y="250" width="300" height="52" fill="#16364B"/>
+<text x="886" y="286.9" font-family="Noto Sans CJK TC,sans-serif" font-size="26" fill="white">FB_PID（L04）</text>
+<circle cx="870" cy="330" r="5" fill="#00778A"/>
+<text x="882" y="325.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">PV</text>
+<circle cx="870" cy="395" r="5" fill="#00778A"/>
+<text x="882" y="390.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">VALID</text>
+<circle cx="1170" cy="330" r="5" fill="#00778A"/>
+<text x="1060" y="325.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">MV1／MV2</text>
+<circle cx="1170" cy="395" r="5" fill="#00778A"/>
+<text x="1060" y="390.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">VALID</text>
+<text x="710" y="231.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">SV／Run／DT → 對應運算引腳</text>
+<text x="710" y="492.6" font-family="Noto Sans CJK TC,sans-serif" font-size="24" fill="#5366AB">L05：PV 量程／SV／品質／時間驗證</text>
+<text x="710" y="528.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#5366AB">→ 產生 input.valid；PV_MIN／MAX 不進 L04</text>
+<rect x="1610" y="230" width="450" height="400" fill="#EDF6F8" stroke="#9CBFC9" stroke-width="2"/><rect x="1610" y="230" width="450" height="52" fill="#16364B"/>
+<text x="1626" y="266.9" font-family="Noto Sans CJK TC,sans-serif" font-size="26" fill="white">APP_PWM_OUTPUT（L05）</text>
+<circle cx="1610" cy="330" r="5" fill="#00778A"/>
+<text x="1622" y="325.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">MV1／MV2</text>
+<circle cx="1610" cy="395" r="5" fill="#00778A"/>
+<text x="1622" y="390.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">CONTROL_VALID</text>
+<text x="1630" y="470.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#16364B">另接 Run／PV_VALID／Safety</text>
+<text x="1630" y="505.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#16364B">內含 PWM Service 向下委派</text>
+<circle cx="1610" cy="600" r="5" fill="#00778A"/>
+<text x="1622" y="595.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">TRIP／VALID（選配）</text>
+<rect x="690" y="720" width="660" height="380" fill="#F2F5FC" stroke="#9CBFC9" stroke-width="2"/><rect x="690" y="720" width="660" height="52" fill="#5366AB"/>
+<text x="706" y="756.9" font-family="Noto Sans CJK TC,sans-serif" font-size="26" fill="white">APP_ALARM_LOGIC（L05）</text>
+<rect x="750" y="810" width="240" height="175" fill="#EDF6F8" stroke="#9CBFC9" stroke-width="2"/><rect x="750" y="810" width="240" height="52" fill="#16364B"/>
+<text x="766" y="846.9" font-family="Noto Sans CJK TC,sans-serif" font-size="26" fill="white">FB_ALARM</text>
+<rect x="1080" y="810" width="220" height="175" fill="#EDF6F8" stroke="#9CBFC9" stroke-width="2"/><rect x="1080" y="810" width="220" height="52" fill="#16364B"/>
+<text x="1096" y="846.9" font-family="Noto Sans CJK TC,sans-serif" font-size="26" fill="white">FB_LOGIC</text>
+<circle cx="750" cy="890" r="5" fill="#00778A"/>
+<text x="762" y="885.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">PV</text>
+<circle cx="750" cy="950" r="5" fill="#00778A"/>
+<text x="762" y="945.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">VALID</text>
+<circle cx="990" cy="890" r="5" fill="#00778A"/>
+<text x="880" y="885.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">ALARM</text>
+<circle cx="1080" cy="890" r="5" fill="#00778A"/>
+<text x="1092" y="885.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">IN1</text>
+<circle cx="1300" cy="890" r="5" fill="#00778A"/>
+<text x="1190" y="885.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">RESULT</text>
+<text x="710" y="799.15" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">SV／VALID／DT → Alarm；DI 可接 Logic 其他輸入</text>
+<text x="710" y="1037.6" font-family="Noto Sans CJK TC,sans-serif" font-size="24" fill="#5366AB">L05：AlarmFitsRange 檢查有效門檻</text>
+<text x="710" y="1076.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#5366AB">超界先 blocked；不自動縮放 High／Low</text>
+<rect x="1610" y="810" width="450" height="280" fill="#EDF6F8" stroke="#9CBFC9" stroke-width="2"/><rect x="1610" y="810" width="450" height="52" fill="#16364B"/>
+<text x="1626" y="846.9" font-family="Noto Sans CJK TC,sans-serif" font-size="26" fill="white">APP_DO_OUTPUT（L05）</text>
+<circle cx="1610" cy="890" r="5" fill="#00778A"/>
+<text x="1622" y="885.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">BOOL_COMMAND</text>
+<circle cx="1610" cy="955" r="5" fill="#00778A"/>
+<text x="1622" y="950.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">COMMAND_VALID</text>
+<text x="1630" y="1030.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#16364B">另接 PV_VALID／Safety</text>
+<text x="1630" y="1065.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#16364B">沒有一般 Control Run 接腳</text>
+<path d="M390,355 L510,355 L510,330 L870,330" fill="none" stroke="#00778A" stroke-width="4"/><polygon points="870,330 858,324 858,336" fill="#00778A"/>
+<path d="M510,355 L510,890 L750,890" fill="none" stroke="#00778A" stroke-width="4"/><polygon points="750,890 738,884 738,896" fill="#00778A"/>
+<text x="525" y="323.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">PV＝25.123°C</text>
+<path d="M390,420 L460,420 L460,620 L650,620 L650,395 L870,395" fill="none" stroke="#00778A" stroke-width="4"/><polygon points="870,395 858,389 858,401" fill="#00778A"/>
+<path d="M460,620 L460,950 L750,950" fill="none" stroke="#00778A" stroke-width="4"/><polygon points="750,950 738,944 738,956" fill="#00778A"/>
+<text x="720" y="613.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#546D7D">VALID 先經 L05 品質／量程／時效驗證，再交 L04</text>
+<path d="M390,485 L590,485 L590,475 L690,475" fill="none" stroke="#5366AB" stroke-width="3" stroke-dasharray="10 7"/><polygon points="690,475 678,469 678,481" fill="#5366AB"/>
+<path d="M590,485 L590,1025 L690,1025" fill="none" stroke="#5366AB" stroke-width="3" stroke-dasharray="10 7"/><polygon points="690,1025 678,1019 678,1031" fill="#5366AB"/>
+<path d="M390,550 L420,550 L420,660 L590,660" fill="none" stroke="#5366AB" stroke-width="3" stroke-dasharray="10 7"/><polygon points="590,660 578,654 578,666" fill="#5366AB"/>
+<path d="M390,615 L540,615 L540,700 L590,700" fill="none" stroke="#5366AB" stroke-width="3" stroke-dasharray="10 7"/><polygon points="590,700 578,694 578,706" fill="#5366AB"/>
+<text x="430" y="690.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#5366AB">時間／世代也由 L05 消費</text>
+<path d="M1170,330 L1610,330" fill="none" stroke="#00778A" stroke-width="4"/><polygon points="1610,330 1598,324 1598,336" fill="#00778A"/>
+<text x="1380" y="310.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#00778A">MV＝0～1000</text>
+<path d="M1170,395 L1610,395" fill="none" stroke="#00778A" stroke-width="4"/><polygon points="1610,395 1598,389 1598,401" fill="#00778A"/>
+<path d="M990,890 L1080,890" fill="none" stroke="#00778A" stroke-width="4"/><polygon points="1080,890 1068,884 1068,896" fill="#00778A"/>
+<path d="M1300,890 L1610,890" fill="none" stroke="#00778A" stroke-width="4"/><polygon points="1610,890 1598,884 1598,896" fill="#00778A"/>
+<path d="M1350,1028 L1450,1028 L1450,955 L1610,955" fill="none" stroke="#00778A" stroke-width="4"/><polygon points="1610,955 1598,949 1598,961" fill="#00778A"/>
+<text x="1380" y="861.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#00778A">0／1 ＋有效性</text>
+<path d="M1450,890 L1480,890 L1480,600 L1610,600" fill="none" stroke="#546D7D" stroke-width="3" stroke-dasharray="10 7"/><polygon points="1610,600 1598,594 1598,606" fill="#546D7D"/>
+<text x="1390" y="1145.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#546D7D">灰虛線：選配 Trip＋有效性</text>
+<text x="40" y="1212.2" font-family="Noto Sans CJK TC,sans-serif" font-size="28" fill="#16364B">設定不畫成運算接腳：請見各圖下方的參數表</text>
+<text x="40" y="1258.75" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#5366AB">PV_MIN／MAX：−200～1300°C（K）或−200～400°C（T） → 用來驗證 SV／Alarm。</text>
+<text x="40" y="1303.75" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#16364B">MV_MIN／MAX：Controller 功率界限；PWM low／high：輸出映射界限。兩者單獨設定，並非 PV 量程。</text>
+<text x="40" y="1347.6" font-family="Noto Sans CJK TC,sans-serif" font-size="24" fill="#546D7D">目前 FbPidOutput_t 沒有 min／max 欄位；不把尚未實作的範圍傳遞畫成已接通。</text>
+<text x="40" y="1391.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">範例採 raw 溫度 PV；processed PV 須按轉換後領域重審。PWM／DO 仍共用既有組裝仲裁。</text>
+</svg>

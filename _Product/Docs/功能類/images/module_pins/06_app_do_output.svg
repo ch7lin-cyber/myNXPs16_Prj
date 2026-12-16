@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="740" viewBox="0 0 1600 740">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="530" viewBox="0 0 1600 530">
 <rect width="100%" height="100%" fill="white"/>
 <text x="40.0" y="61.4" font-family="Noto Sans CJK TC,sans-serif" font-size="36" fill="#16364B">APP_DO_OUTPUT</text>
 <text x="40.0" y="100.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">L05 輸出命令終點｜僅顯示輸入接腳</text>
-<text x="40.0" y="153.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">輸入／設定／命令</text>
-<rect x="540" y="175" width="480" height="480" fill="#EDF6F8" stroke="#A5C8D2" stroke-width="2"/>
+<text x="40.0" y="153.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">輸入／執行時訊號</text>
+<rect x="540" y="175" width="480" height="270" fill="#EDF6F8" stroke="#A5C8D2" stroke-width="2"/>
 <rect x="540" y="175" width="480" height="70" fill="#16364B" stroke="#16364B" stroke-width="2"/>
 <text x="661.9" y="221.2" font-family="Noto Sans CJK TC,sans-serif" font-size="28" fill="white">APP_DO_OUTPUT</text>
-<text x="582.6" y="376.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">ProductChannelAssembly 的 DO 視圖</text>
-<text x="648.0" y="419.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">選用 Alarm／Logic／常數</text>
-<text x="585.0" y="462.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">合法資料時獨立於 Control Run／Stop</text>
-<text x="586.0" y="505.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">向下委派 DO Service → HAL → Driver</text>
+<text x="582.6" y="271.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">ProductChannelAssembly 的 DO 視圖</text>
+<text x="648.0" y="314.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">選用 Alarm／Logic／常數</text>
+<text x="585.0" y="357.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">合法資料時獨立於 Control Run／Stop</text>
+<text x="586.0" y="400.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">向下委派 DO Service → HAL → Driver</text>
 <text x="40.0" y="203.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">BOOL_COMMAND</text>
 <text x="40.0" y="231.2" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">digital｜Alarm／Logic 結果</text>
 <path d="M495,203 H540" stroke="#00778A" stroke-width="3"/><path d="M540,203 l-11,-6 v12 z" fill="#00778A"/>
@@ -22,14 +22,5 @@
 <text x="40.0" y="413.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">SAFETY_INHIBIT</text>
 <text x="40.0" y="441.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">inhibited</text>
 <path d="M495,413 H540" stroke="#00778A" stroke-width="3"/><path d="M540,413 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="483.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">DO_ROUTE</text>
-<text x="40.0" y="511.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">config.digital_output</text>
-<path d="M495,483 H540" stroke="#00778A" stroke-width="3"/><path d="M540,483 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="553.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">DO_SOURCE</text>
-<text x="40.0" y="581.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">config.do_source</text>
-<path d="M495,553 H540" stroke="#00778A" stroke-width="3"/><path d="M540,553 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="623.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">INVALIDATE</text>
-<text x="40.0" y="651.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">Invalidate(reason)｜共用組裝狀態</text>
-<path d="M495,623 H540" stroke="#00778A" stroke-width="3"/><path d="M540,623 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="693.0" font-family="Noto Sans CJK TC,sans-serif" font-size="20" fill="#546D7D">沒有一般 Control Run 輸入。現版共享 IO fault／configuration review／Trip-source-invalid 等仲裁仍可能使 DO 下零命令。</text>
+<text x="40.0" y="483.0" font-family="Noto Sans CJK TC,sans-serif" font-size="20" fill="#546D7D">路由與來源選擇放圖下表格；診斷另行查詢，不畫成此命令端點的輸出腳。</text>
 </svg>

@@ -1,66 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="880" viewBox="0 0 1600 880">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="810" viewBox="0 0 1600 810">
 <rect width="100%" height="100%" fill="white"/>
 <text x="40.0" y="61.4" font-family="Noto Sans CJK TC,sans-serif" font-size="36" fill="#16364B">FB_ALARM</text>
 <text x="40.0" y="100.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">L04 共用功能塊｜比較、延遲、鎖存與峰值</text>
-<text x="40.0" y="153.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">輸入／設定／命令</text>
+<text x="40.0" y="153.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">輸入／執行時訊號</text>
 <text x="1090.0" y="153.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">輸出／中繼資料</text>
-<rect x="540" y="175" width="480" height="620" fill="#EDF6F8" stroke="#A5C8D2" stroke-width="2"/>
+<rect x="540" y="175" width="480" height="550" fill="#EDF6F8" stroke="#A5C8D2" stroke-width="2"/>
 <rect x="540" y="175" width="480" height="70" fill="#16364B" stroke="#16364B" stroke-width="2"/>
 <text x="710.3" y="221.2" font-family="Noto Sans CJK TC,sans-serif" font-size="28" fill="white">FB_ALARM</text>
-<text x="686.6" y="446.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">FbAlarm_Execute</text>
-<text x="682.8" y="489.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">待機 → 比較／遲滯</text>
-<text x="654.7" y="532.5" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">成立延遲 → 鎖存 → 反向</text>
-<text x="665.3" y="575.5" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">不直接操作 PWM／DO</text>
-<text x="40.0" y="203.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">PV</text>
-<text x="40.0" y="231.2" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">process_value｜0.001°C</text>
-<path d="M495,203 H540" stroke="#00778A" stroke-width="3"/><path d="M540,203 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="273.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">SV</text>
-<text x="40.0" y="301.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">setpoint｜0.001°C</text>
+<text x="686.6" y="411.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">FbAlarm_Execute</text>
+<text x="682.8" y="454.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">待機 → 比較／遲滯</text>
+<text x="654.7" y="497.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">成立延遲 → 鎖存 → 反向</text>
+<text x="665.3" y="540.5" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">不直接操作 PWM／DO</text>
+<text x="40.0" y="273.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">PV</text>
+<text x="40.0" y="301.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">process_value｜0.001°C</text>
 <path d="M495,273 H540" stroke="#00778A" stroke-width="3"/><path d="M540,273 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="343.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">ENABLE / VALID</text>
-<text x="40.0" y="371.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">enable／valid</text>
+<text x="40.0" y="343.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">SV</text>
+<text x="40.0" y="371.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">setpoint｜0.001°C</text>
 <path d="M495,343 H540" stroke="#00778A" stroke-width="3"/><path d="M540,343 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="413.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">RESET</text>
-<text x="40.0" y="441.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">reset｜清鎖存命令</text>
+<text x="40.0" y="413.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">ENABLE / VALID</text>
+<text x="40.0" y="441.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">enable／valid</text>
 <path d="M495,413 H540" stroke="#00778A" stroke-width="3"/><path d="M540,413 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="483.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">CLEAR_PEAK</text>
-<text x="40.0" y="511.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">clear_peak</text>
+<text x="40.0" y="483.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">RESET</text>
+<text x="40.0" y="511.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">reset｜清鎖存命令</text>
 <path d="M495,483 H540" stroke="#00778A" stroke-width="3"/><path d="M540,483 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="553.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">DT</text>
-<text x="40.0" y="581.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">elapsed_ms｜ms</text>
+<text x="40.0" y="553.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">CLEAR_PEAK</text>
+<text x="40.0" y="581.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">clear_peak</text>
 <path d="M495,553 H540" stroke="#00778A" stroke-width="3"/><path d="M540,553 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="623.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">LIMITS</text>
-<text x="40.0" y="651.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">alarm_high／alarm_low</text>
+<text x="40.0" y="623.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">DT</text>
+<text x="40.0" y="651.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">elapsed_ms｜ms</text>
 <path d="M495,623 H540" stroke="#00778A" stroke-width="3"/><path d="M540,623 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="693.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">MODE / OPTIONS</text>
-<text x="40.0" y="721.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">mode／reset_mode／options</text>
-<path d="M495,693 H540" stroke="#00778A" stroke-width="3"/><path d="M540,693 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="763.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">DELAY / STANDBY</text>
-<text x="40.0" y="791.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">delay_ms／standby_band</text>
-<path d="M495,763 H540" stroke="#00778A" stroke-width="3"/><path d="M540,763 l-11,-6 v12 z" fill="#00778A"/>
-<path d="M1020,238 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,238 l-11,-6 v12 z" fill="#00778A"/>
-<text x="1090.0" y="238.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">ALARM_OUT</text>
-<text x="1090.0" y="266.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">alarm_active</text>
-<path d="M1020,308 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,308 l-11,-6 v12 z" fill="#00778A"/>
-<text x="1090.0" y="308.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">CONDITION</text>
-<text x="1090.0" y="336.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">condition_active</text>
-<path d="M1020,378 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,378 l-11,-6 v12 z" fill="#00778A"/>
-<text x="1090.0" y="378.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">QUALIFIED</text>
-<text x="1090.0" y="406.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">qualified_active</text>
-<path d="M1020,448 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,448 l-11,-6 v12 z" fill="#00778A"/>
-<text x="1090.0" y="448.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">LATCHED</text>
-<text x="1090.0" y="476.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">alarm_latched</text>
-<path d="M1020,518 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,518 l-11,-6 v12 z" fill="#00778A"/>
-<text x="1090.0" y="518.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">STANDBY_READY</text>
-<text x="1090.0" y="546.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">standby_ready</text>
-<path d="M1020,588 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,588 l-11,-6 v12 z" fill="#00778A"/>
-<text x="1090.0" y="588.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">DELAY</text>
-<text x="1090.0" y="616.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">delay_active／delay_elapsed_ms</text>
-<path d="M1020,658 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,658 l-11,-6 v12 z" fill="#00778A"/>
-<text x="1090.0" y="658.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">PEAK</text>
-<text x="1090.0" y="686.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">peak_valid／peak_high／peak_low</text>
-<path d="M1020,728 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,728 l-11,-6 v12 z" fill="#00778A"/>
-<text x="1090.0" y="728.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">STATUS</text>
-<text x="1090.0" y="756.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">status</text>
-<text x="40.0" y="833.0" font-family="Noto Sans CJK TC,sans-serif" font-size="20" fill="#546D7D">LIMITS／MODE／DELAY 是設定面；Control STOP 不是 Alarm 的運算輸入，不會自動關閉這條迴路。</text>
+<path d="M1020,203 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,203 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="203.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">ALARM_OUT</text>
+<text x="1090.0" y="231.2" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">alarm_active</text>
+<path d="M1020,273 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,273 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="273.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">CONDITION</text>
+<text x="1090.0" y="301.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">condition_active</text>
+<path d="M1020,343 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,343 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="343.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">QUALIFIED</text>
+<text x="1090.0" y="371.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">qualified_active</text>
+<path d="M1020,413 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,413 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="413.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">LATCHED</text>
+<text x="1090.0" y="441.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">alarm_latched</text>
+<path d="M1020,483 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,483 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="483.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">STANDBY_READY</text>
+<text x="1090.0" y="511.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">standby_ready</text>
+<path d="M1020,553 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,553 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="553.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">DELAY</text>
+<text x="1090.0" y="581.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">delay_active／delay_elapsed_ms</text>
+<path d="M1020,623 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,623 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="623.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">PEAK</text>
+<text x="1090.0" y="651.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">peak_valid／peak_high／peak_low</text>
+<path d="M1020,693 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,693 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="693.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">STATUS</text>
+<text x="1090.0" y="721.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">status</text>
+<text x="40.0" y="763.0" font-family="Noto Sans CJK TC,sans-serif" font-size="20" fill="#546D7D">Mode、High／Low、Delay等參數放在圖下設定表；左側只保留運算資料與命令訊號。</text>
 </svg>

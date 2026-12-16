@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="880" viewBox="0 0 1600 880">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40.0" y="61.4" font-family="Noto Sans CJK TC,sans-serif" font-size="36" fill="#16364B">APP_CONTROL_LOOP</text>
+<text x="40.0" y="100.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">L05 應用組裝｜由來源資料產生 L04 Controller 輸入</text>
+<text x="40.0" y="153.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">輸入／執行時訊號</text>
+<text x="1090.0" y="153.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">輸出／中繼資料</text>
+<rect x="540" y="175" width="480" height="620" fill="#EDF6F8" stroke="#A5C8D2" stroke-width="2"/>
+<rect x="540" y="175" width="480" height="70" fill="#16364B" stroke="#16364B" stroke-width="2"/>
+<text x="637.0" y="221.2" font-family="Noto Sans CJK TC,sans-serif" font-size="28" fill="white">APP_CONTROL_LOOP</text>
+<text x="614.7" y="446.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">ProductFbScheduleIntegration</text>
+<text x="630.5" y="489.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">來源型別／新鮮度／量程驗證</text>
+<text x="606.4" y="532.5" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">資料供應器 → Controller Adapter</text>
+<text x="597.0" y="575.5" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">內含 FB_PID；不含 MovingAverage</text>
+<text x="40.0" y="203.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">PV</text>
+<text x="40.0" y="231.2" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">Snapshot.engineering_value</text>
+<path d="M495,203 H540" stroke="#00778A" stroke-width="3"/><path d="M540,203 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="273.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">QUALITY / VALID</text>
+<text x="40.0" y="301.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">valid／quality／input_error</text>
+<path d="M495,273 H540" stroke="#00778A" stroke-width="3"/><path d="M540,273 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="343.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">PV_MIN / PV_MAX</text>
+<text x="40.0" y="371.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">configuration_minimum／maximum</text>
+<path d="M495,343 H540" stroke="#00778A" stroke-width="3"/><path d="M540,343 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="413.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">RANGE_VALID</text>
+<text x="40.0" y="441.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">configuration_range_valid</text>
+<path d="M495,413 H540" stroke="#00778A" stroke-width="3"/><path d="M540,413 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="483.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">TIME / SEQUENCE</text>
+<text x="40.0" y="511.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">processed_timestamp／sequence</text>
+<path d="M495,483 H540" stroke="#00778A" stroke-width="3"/><path d="M540,483 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="553.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">REVISIONS</text>
+<text x="40.0" y="581.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">configuration_revision／quality_revision</text>
+<path d="M495,553 H540" stroke="#00778A" stroke-width="3"/><path d="M540,553 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="623.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">SV</text>
+<text x="40.0" y="651.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">g_channel_sv[0].target</text>
+<path d="M495,623 H540" stroke="#00778A" stroke-width="3"/><path d="M540,623 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="693.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">RUN</text>
+<text x="40.0" y="721.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">組裝 run 狀態</text>
+<path d="M495,693 H540" stroke="#00778A" stroke-width="3"/><path d="M540,693 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="763.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">DT</text>
+<text x="40.0" y="791.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">實際 elapsed_ms</text>
+<path d="M495,763 H540" stroke="#00778A" stroke-width="3"/><path d="M540,763 l-11,-6 v12 z" fill="#00778A"/>
+<path d="M1020,413 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,413 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="413.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">MV1 / MV2</text>
+<text x="1090.0" y="441.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">Controller.output.mv[2]</text>
+<path d="M1020,483 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,483 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="483.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">VALID / COUNT</text>
+<text x="1090.0" y="511.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">output.valid／mv_count</text>
+<path d="M1020,553 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,553 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="553.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">AT_DONE / STATUS</text>
+<text x="1090.0" y="581.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">auto_tune_completed／status</text>
+<text x="40.0" y="833.0" font-family="Noto Sans CJK TC,sans-serif" font-size="20" fill="#546D7D">L05功能視圖，接腳表示資料依賴；不是新增C函式簽章。PV量程在L05使用，不插入FbPidInput_t。</text>
+</svg>

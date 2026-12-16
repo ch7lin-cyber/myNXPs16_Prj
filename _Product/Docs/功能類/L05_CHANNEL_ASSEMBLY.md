@@ -138,3 +138,7 @@ MV 輸入必須是0～1000；非法值阻止輸出，不偷偷截斷。對 MV>0�
 
 採用 `SVC_`（L03服務）、`FB_`（L04共用運算）、`APP_`（L05產品組裝）前綴。PWM／DO 的上層命令視圖分別稱 `APP_PWM_OUTPUT`／`APP_DO_OUTPUT`，僅畫輸入接腳；兩者目前仍由本頁的 `ProductChannelAssembly` 共用仲裁，未拆成獨立故障域。詳見 [模組命名與接腳圖](MODULE_NAMING_AND_PIN_DIAGRAMS.md)。
 
+## 執行接腳與參數表（2026-12-17）
+
+[模組接腳／L05接線文件](MODULE_NAMING_AND_PIN_DIAGRAMS.md) 已將設定參數移至各圖下表格，另列L05 Control／Alarm應用。PV量程隨Snapshot供L05驗證；Controller MV界限與PWM映射Low／High目前分開設定，尚未包在MV結果中自動傳遞。此為現況說明，不改L04接腳或執行邏輯。
+

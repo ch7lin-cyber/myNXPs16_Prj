@@ -94,5 +94,5 @@
 
 ## 模組命名與接腳圖（2026-12-17）
 
-- [SVC／FB／APP 命名與六張接腳圖](功能類/MODULE_NAMING_AND_PIN_DIAGRAMS.md)：類比只有輸出；PWM／DO 分開且只有輸入；PID／Alarm／Logic 雙向接腳。
+- [SVC／FB／APP 命名與八張接腳圖＋L05接線圖](功能類/MODULE_NAMING_AND_PIN_DIAGRAMS.md)：類比只有輸出；PWM／DO 分開且只有輸入；PID／Alarm／Logic 雙向接腳。
 

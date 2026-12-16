@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="950" viewBox="0 0 1600 950">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="670" viewBox="0 0 1600 670">
 <rect width="100%" height="100%" fill="white"/>
 <text x="40.0" y="61.4" font-family="Noto Sans CJK TC,sans-serif" font-size="36" fill="#16364B">APP_PWM_OUTPUT</text>
 <text x="40.0" y="100.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">L05 輸出命令終點｜僅顯示輸入接腳</text>
-<text x="40.0" y="153.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">輸入／設定／命令</text>
-<rect x="540" y="175" width="480" height="690" fill="#EDF6F8" stroke="#A5C8D2" stroke-width="2"/>
+<text x="40.0" y="153.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">輸入／執行時訊號</text>
+<rect x="540" y="175" width="480" height="410" fill="#EDF6F8" stroke="#A5C8D2" stroke-width="2"/>
 <rect x="540" y="175" width="480" height="70" fill="#16364B" stroke="#16364B" stroke-width="2"/>
 <text x="649.4" y="221.2" font-family="Noto Sans CJK TC,sans-serif" font-size="28" fill="white">APP_PWM_OUTPUT</text>
-<text x="572.4" y="481.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">ProductChannelAssembly 的 PWM 視圖</text>
-<text x="643.9" y="524.5" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">MV 合法性與 0～1000 映射</text>
-<text x="622.5" y="567.5" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">STOP／PV／Safety／Trip 仲裁</text>
-<text x="575.8" y="610.5" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">向下委派 PWM Service → HAL → Driver</text>
+<text x="572.4" y="341.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">ProductChannelAssembly 的 PWM 視圖</text>
+<text x="643.9" y="384.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">MV 合法性與 0～1000 映射</text>
+<text x="622.5" y="427.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">STOP／PV／Safety／Trip 仲裁</text>
+<text x="575.8" y="470.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">向下委派 PWM Service → HAL → Driver</text>
 <text x="40.0" y="203.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">CONTROL_MV</text>
 <text x="40.0" y="231.2" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">control.mv[0]／mv[1]</text>
 <path d="M495,203 H540" stroke="#00778A" stroke-width="3"/><path d="M540,203 l-11,-6 v12 z" fill="#00778A"/>
@@ -19,8 +19,8 @@
 <text x="40.0" y="343.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">PV_VALID</text>
 <text x="40.0" y="371.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">pv_valid</text>
 <path d="M495,343 H540" stroke="#00778A" stroke-width="3"/><path d="M540,343 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="413.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">RUN_STOP</text>
-<text x="40.0" y="441.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">SetCh0Run()｜命令面</text>
+<text x="40.0" y="413.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">RUN</text>
+<text x="40.0" y="441.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">run｜組裝運行狀態</text>
 <path d="M495,413 H540" stroke="#00778A" stroke-width="3"/><path d="M540,413 l-11,-6 v12 z" fill="#00778A"/>
 <text x="40.0" y="483.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">SAFETY_INHIBIT</text>
 <text x="40.0" y="511.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">inhibited</text>
@@ -28,17 +28,5 @@
 <text x="40.0" y="553.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">TRIP / VALID</text>
 <text x="40.0" y="581.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">trip／trip_valid｜選配</text>
 <path d="M495,553 H540" stroke="#00778A" stroke-width="3"/><path d="M540,553 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="623.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">PWM_ROUTE</text>
-<text x="40.0" y="651.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">config.pwm[2]</text>
-<path d="M495,623 H540" stroke="#00778A" stroke-width="3"/><path d="M540,623 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="693.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">OUTPUT_RANGE</text>
-<text x="40.0" y="721.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">config.low[2]／high[2]</text>
-<path d="M495,693 H540" stroke="#00778A" stroke-width="3"/><path d="M540,693 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="763.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">TRIP_POLICY</text>
-<text x="40.0" y="791.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">trip_enabled／only_when_heating</text>
-<path d="M495,763 H540" stroke="#00778A" stroke-width="3"/><path d="M540,763 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="833.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">INVALIDATE</text>
-<text x="40.0" y="861.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">Invalidate(reason)｜命令面</text>
-<path d="M495,833 H540" stroke="#00778A" stroke-width="3"/><path d="M540,833 l-11,-6 v12 z" fill="#00778A"/>
-<text x="40.0" y="903.0" font-family="Noto Sans CJK TC,sans-serif" font-size="20" fill="#546D7D">目前與 DO 共用 ProductChannelAssembly 實作；圖上拆分責任，沒有宣稱已拆成兩個 C 模組或獨立故障域。</text>
+<text x="40.0" y="623.0" font-family="Noto Sans CJK TC,sans-serif" font-size="20" fill="#546D7D">路由、MV映射上下限與Trip政策放圖下表格；PV溫度量程不直接傳成PWM duty上下限。</text>
 </svg>

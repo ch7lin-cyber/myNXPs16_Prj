@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="810" viewBox="0 0 1600 810">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40.0" y="61.4" font-family="Noto Sans CJK TC,sans-serif" font-size="36" fill="#16364B">APP_ALARM_LOGIC</text>
+<text x="40.0" y="100.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">L05 應用組裝｜與 Control 分支獨立運行</text>
+<text x="40.0" y="153.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">輸入／執行時訊號</text>
+<text x="1090.0" y="153.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">輸出／中繼資料</text>
+<rect x="540" y="175" width="480" height="550" fill="#EDF6F8" stroke="#A5C8D2" stroke-width="2"/>
+<rect x="540" y="175" width="480" height="70" fill="#16364B" stroke="#16364B" stroke-width="2"/>
+<text x="652.9" y="221.2" font-family="Noto Sans CJK TC,sans-serif" font-size="28" fill="white">APP_ALARM_LOGIC</text>
+<text x="586.9" y="411.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">ReadAlarmSample → Alarm Adapter</text>
+<text x="603.2" y="454.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">L05量程驗證、blocked與來源解析</text>
+<text x="627.1" y="497.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">內含 FB_ALARM → FB_LOGIC</text>
+<text x="588.5" y="540.5" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">不直接把Logic作為Controller Enable</text>
+<text x="40.0" y="203.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">PV</text>
+<text x="40.0" y="231.2" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">Snapshot／選配processed PV</text>
+<path d="M495,203 H540" stroke="#00778A" stroke-width="3"/><path d="M540,203 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="273.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">QUALITY / VALID</text>
+<text x="40.0" y="301.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">樣本與品質有效性</text>
+<path d="M495,273 H540" stroke="#00778A" stroke-width="3"/><path d="M540,273 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="343.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">PV_MIN / PV_MAX</text>
+<text x="40.0" y="371.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">來源量程與range_valid</text>
+<path d="M495,343 H540" stroke="#00778A" stroke-width="3"/><path d="M540,343 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="413.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">TIME / SEQUENCE</text>
+<text x="40.0" y="441.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">時間戳／sample sequence</text>
+<path d="M495,413 H540" stroke="#00778A" stroke-width="3"/><path d="M540,413 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="483.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">CONFIG_REV</text>
+<text x="40.0" y="511.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">configuration_revision</text>
+<path d="M495,483 H540" stroke="#00778A" stroke-width="3"/><path d="M540,483 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="553.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">SV</text>
+<text x="40.0" y="581.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">統一已接受目標</text>
+<path d="M495,553 H540" stroke="#00778A" stroke-width="3"/><path d="M540,553 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="623.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">DI</text>
+<text x="40.0" y="651.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">ReadLogicDi取得布林資料</text>
+<path d="M495,623 H540" stroke="#00778A" stroke-width="3"/><path d="M540,623 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="693.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">DT</text>
+<text x="40.0" y="721.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">實際 elapsed_ms</text>
+<path d="M495,693 H540" stroke="#00778A" stroke-width="3"/><path d="M540,693 l-11,-6 v12 z" fill="#00778A"/>
+<path d="M1020,378 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,378 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="378.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">ALARM_RESULT</text>
+<text x="1090.0" y="406.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">alarm_active／status</text>
+<path d="M1020,448 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,448 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="448.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">LOGIC_RESULT</text>
+<text x="1090.0" y="476.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">value／L05 valid</text>
+<path d="M1020,518 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,518 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="518.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">TRIP_SOURCE</text>
+<text x="1090.0" y="546.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">可選Alarm或Logic結果與有效性</text>
+<text x="40.0" y="763.0" font-family="Noto Sans CJK TC,sans-serif" font-size="20" fill="#546D7D">L05先檢查量程／來源，再交L04運算；Alarm上下限等設定放圖下表格，不畫成運算接腳。</text>
+</svg>
