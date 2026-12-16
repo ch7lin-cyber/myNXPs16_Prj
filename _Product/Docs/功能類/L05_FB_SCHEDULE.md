@@ -1,5 +1,7 @@
 # L05 產品 FB 排程預留
 
+> 2026-12-16：現行產品組裝改為 Control 與 Alarm／Logic 獨立分支，最後輸出仲裁；MovingAverage預設停用。詳見 [L05_CHANNEL_ASSEMBLY.md](L05_CHANNEL_ASSEMBLY.md)。以下舊測試描述仍保留作歷史證據。
+
 ## 摘要
 
 2026-10-25更新：目前20項排程，新增20ms CH0 PV處理，置於Alarm／Logic及原18項表格之前。預設Sensor CH0→輸入折線BYPASS→PV候選；Switch Over及Alarm的處理後PV來源可用明確記憶體API啟用，預設Alarm仍讀RAW，PID未接此結果。詳見 [PV處理鏈](L05_PV_PROCESSING.md)。正式PID callback、Register／NVM、實體輸出及MCU實測仍待接入。

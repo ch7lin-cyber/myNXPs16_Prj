@@ -54,7 +54,7 @@ def main():
               root/'_Product/Source/L03_System',
               fb/'Control',fb/'Utility',fb/'Alarm',
               root/'_Modules/PlatformCore/L03_SystemPlatform/SystemService/DigitalInputService']
-    sources=[app/n for n in ['product_fb_schedule.c','product_fb_schedule_integration.c',
+    sources=[app/n for n in ['product_fb_schedule.c','product_fb_schedule_integration.c', 'product_channel_assembly.c',
               'product_fb_moving_average_adapter.c','product_alarm_logic_adapter.c',
               'product_pv_processing_adapter.c','product_pid_controller_adapter.c']]
     sources += [fb/n for n in ['Control/FbPid.c','Utility/FbMovingAverage.c','Utility/FbLogic.c',

@@ -8,6 +8,12 @@
 #include "product_fb_moving_average_adapter.h"
 #include "product_alarm_logic_adapter.h"
 #include "product_pv_processing_adapter.h"
+#include "product_channel_assembly.h"
+#include "product_pid_controller_adapter.h"
+
+#ifndef PRODUCT_FB_CH0_MOVING_AVERAGE_ENABLED
+#define PRODUCT_FB_CH0_MOVING_AVERAGE_ENABLED 0
+#endif
 
 #ifndef PRODUCT_PID_CH0_TEST_ENABLED
 #define PRODUCT_PID_CH0_TEST_ENABLED 0
@@ -92,6 +98,17 @@ typedef struct {
     ProductChannelSvAtRunning at_running; /* mandatory for a PID consumer */
     void *context;
 } ProductChannelSvConsumer;
+/* CH0 assembly: independent Control and Alarm/Logic, then output arbitration.
+ * Main loop only. IO binding and route configuration are explicit; boot is STOP.
+ * A production controller is initialized by its owner with ReadCh0ControlInput as
+ * its sample provider. Binding transfers its PV/SV/Run ownership to this L05 loop.
+ * Controller must outlive the assembly; do not Deinit while bound. */
+bool ProductFbScheduleIntegration_SetCh0AssemblyIo(const ProductChannelAssemblyIo *io);
+bool ProductFbScheduleIntegration_BindCh0Controller(ProductPidControllerAdapter_t *controller);
+bool ProductFbScheduleIntegration_ReadCh0ControlInput(void *context, ProductPidControllerInput_t *input);
+bool ProductFbScheduleIntegration_ConfigureCh0Assembly(const ProductChannelAssemblyConfig *config);
+bool ProductFbScheduleIntegration_SetCh0Run(bool run);
+bool ProductFbScheduleIntegration_GetCh0Assembly(ProductChannelAssembly *out);
 bool ProductFbScheduleIntegration_Init(uint32_t now_ms);
 /* Temperature target in 0.001 C; rejects all-or-nothing. No Reset or PV invalidation. */
 ProductChannelSvResult ProductFbScheduleIntegration_SetChannelSv(uint8_t channel, int32_t sv);

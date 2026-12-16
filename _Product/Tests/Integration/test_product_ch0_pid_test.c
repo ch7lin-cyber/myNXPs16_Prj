@@ -51,7 +51,7 @@ int main(void)
     assert(d.controller.output.mv[0]==100 && d.controller.output.mv_count==1 && d.controller.output_valid);
     assert(d.controller.callback_count==2 && d.controller.last_elapsed_ms==20);
     ProductFbScheduleIntegration_Process(41);
-    assert(Read().controller.callback_count==2); /* one shared callback, no duplicate task */
+    assert(Read().controller.callback_count==2); /* one Control callback, no duplicate task */
     assert(!ProductFbScheduleIntegration_ConfigureCh0PidTest(true,30000,1001));
     assert(Read().controller.output.mv[0]==100);
     assert(ProductFbScheduleIntegration_ConfigureCh0PidTest(true,31000,250));
@@ -137,6 +137,6 @@ int main(void)
         probe.fb_pid.auto_tune_completed=false; probe.fb_pid.active=false;
         assert(!ProductPidControllerAdapter_IsAutoTuneRunning(&probe));
     }
-    puts("PASS: CH0 snapshot -> shared PID callback -> L05 adapter -> L04 fixed MV; guards, reset, timing and recovery");
+    puts("PASS: CH0 snapshot -> independent Control callback -> L05 adapter -> L04 fixed MV; guards, reset, timing and recovery");
     return 0;
 }

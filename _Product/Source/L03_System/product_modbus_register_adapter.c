@@ -1707,6 +1707,17 @@ static ModbusExceptionCode_t ApplyPendingConfiguration(
     return MODBUS_EXCEPTION_NONE;
 }
 
+static uint16_t s_assembly_pwm_mask, s_assembly_do_mask;
+bool ProductModbusRegisterAdapter_ReserveAssemblyOutputs(uint16_t pwm_mask,uint16_t do_mask)
+{
+    /* Do not release a DO while a staged whole-mask command still contains it. */
+    if((s_assembly_do_mask & (uint16_t)~do_mask) && s_registerContext.digitalOutputPendingMask) return false;
+    if((pwm_mask & ~0x000FU) || (do_mask & ~PRODUCT_MODBUS_DO_VALID_MASK) ||
+       (s_registerContext.pwmPendingMask & pwm_mask) ||
+       (s_registerContext.digitalOutputPendingMask & do_mask)) return false;
+    s_assembly_pwm_mask=pwm_mask; s_assembly_do_mask=do_mask; return true;
+}
+
 static PwmOutputStatus_t ApplyOnePwmConfiguration(
     uint8_t channel,
     const product_pwm_output_config_t *config)
@@ -1750,6 +1761,9 @@ static ModbusExceptionCode_t ApplyPendingPwmConfiguration(
     {
         return MODBUS_EXCEPTION_ILLEGAL_DATA_VALUE;
     }
+
+    if((registerContext->pwmPendingMask & s_assembly_pwm_mask)!=0U)
+        return MODBUS_EXCEPTION_ILLEGAL_DATA_VALUE;
 
     for (channel = 0U;
          channel < PRODUCT_MODBUS_PWM_CHANNEL_COUNT;
@@ -1842,6 +1856,7 @@ static ModbusExceptionCode_t StagePwmRegister(
     uint16_t field = offset % PRODUCT_MODBUS_PWM_CHANNEL_STRIDE;
 
     if ((channel >= PRODUCT_MODBUS_PWM_CHANNEL_COUNT) ||
+        ((s_assembly_pwm_mask & (1U << channel)) != 0U) ||
         !IsPwmConfigValueValid(field, value))
     {
         return MODBUS_EXCEPTION_ILLEGAL_DATA_VALUE;
@@ -1992,6 +2007,12 @@ static ModbusExceptionCode_t StageDigitalOutput(
     {
         return MODBUS_EXCEPTION_ILLEGAL_DATA_VALUE;
     }
+    if(s_assembly_do_mask) {
+        DigitalOutputState_t state;
+        if(!DigitalOutputService_GetState(&state)) return MODBUS_EXCEPTION_SERVER_DEVICE_FAILURE;
+        if(((value ^ state.active_mask) & s_assembly_do_mask)!=0U)
+            return MODBUS_EXCEPTION_ILLEGAL_DATA_VALUE;
+    }
     registerContext->pendingDigitalOutputMask = value;
     registerContext->digitalOutputPendingMask = PRODUCT_MODBUS_DO_VALID_MASK;
     return MODBUS_EXCEPTION_NONE;
@@ -2013,7 +2034,10 @@ static ModbusExceptionCode_t ApplyPendingDigitalOutputs(
     {
         return MODBUS_EXCEPTION_SERVER_DEVICE_FAILURE;
     }
+    /* A whole-mask command may preserve owned bits, but may not change them. */
     targetMask = registerContext->pendingDigitalOutputMask;
+    if(((targetMask ^ state.active_mask) & s_assembly_do_mask)!=0U)
+        return MODBUS_EXCEPTION_ILLEGAL_DATA_VALUE;
     if (DigitalOutputService_SetMask(targetMask) != DIGITAL_OUTPUT_STATUS_OK)
     {
         return MODBUS_EXCEPTION_SERVER_DEVICE_FAILURE;

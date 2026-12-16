@@ -1,5 +1,7 @@
 # L05 Alarm／Logic 串接
 
+> 2026-12-16：產品預設不再把Controller註冊為Alarm adapter的pid_step。Control獨立排程；Alarm→Logic後由L05統一輸出仲裁。詳見 [L05_CHANNEL_ASSEMBLY.md](L05_CHANNEL_ASSEMBLY.md)。
+
 ## 摘要
 
 2026-10-25增補：CH0可用明確來源API選RAW或處理後PV，預設RAW。變更來源／變更被Alarm使用的處理鏈時，要求CH0所有Alarm先停用；重配置清除該通道歷史與舊峰值。處理結果失效不退回RAW，真實來源時間與樣本身分不以發布時間刷新。詳見 [PV處理與來源契約](L05_PV_PROCESSING.md)。其他通道未改，正式PID仍未接入。

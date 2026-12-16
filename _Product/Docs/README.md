@@ -86,3 +86,8 @@
 - 測試類文件可能包含測試專用組態與注入入口，正式建置仍遵循各文件的編譯開關限制。
 - DTDM04 對照與串接草案依原文維持參考／待確認狀態。
 - L04 共用庫的規格與測試文件保留在 PlatformCore 子模組原位置，可由[功能塊索引](功能類/FB_DOCUMENT_INDEX.md)查閱。
+
+## L05 CH0 產品組裝（2026-12-16）
+
+- [Control／Alarm／Logic 併行與輸出組裝](功能類/L05_CHANNEL_ASSEMBLY.md)
+- [Host驗證與待板測](測試類/L05_CHANNEL_ASSEMBLY_TEST_REPORT.md)

@@ -380,3 +380,13 @@ PlatformCore 基準：`80081ed`
 既有缺口另見上方待辦：SV Modbus／UI／NVM 入口、正式 PID／AT、Ramp 排程與實際運行 SV 路由、MCU 完整建置及實體 PWM／DO 驗證。
 
 建議先完成「產品容量與來源／迴路描述表＋編譯檢查」，再一般化 L05 的 CH0 組裝；動態拓樸變更另設狀態機，不以 realloc 或更動迴圈上限直接處理。
+
+## L05 CH0 組裝 v1 待辦（2026-12-16）
+
+- [ ] 正式CKLIB目標建置、容量與20ms最差執行時間；目前Host固定MV證據不能視為正式PID完成。
+- [ ] PWM／DO路由、極性、Stop／失效時腳位及延遲上板量測。
+- [ ] 正式AT→PID、Re-AT參數保存／重啟政策與閉迴路驗證。
+- [ ] RK範例的FF、C-test、風扇冷卻／恢復政策；不可直接套用35°C與未定義腳位。
+- [ ] CH1～CH3控制組裝、路由資源分配、組裝參數Register Map／NVM／Python實板入口。
+
+已完成的Host組裝與證據見 `功能類/L05_CHANNEL_ASSEMBLY.md`、`測試類/L05_CHANNEL_ASSEMBLY_TEST_REPORT.md`。

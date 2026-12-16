@@ -8,11 +8,11 @@
 #endif
 
 /* Product-owned recommendations, not L04 constants. Units: milliseconds.
- * CH0 MovingAverage is enabled by the L05 integration table as a read-only
- * L03-to-L04 validation chain. Remaining tasks here are disabled placeholders.
+ * CH0 MovingAverage is opt-in (PRODUCT_FB_CH0_MOVING_AVERAGE_ENABLED=1);
+ * disabled by default and never inserted into Control or Alarm implicitly. Remaining tasks here are disabled placeholders.
  * CH0 PV processing and Alarm/Logic have separate ordered-chain entries in
  * the integration table. Processed PV is read-only, not yet a PID input.
- * No PWM/DAC or ISR is involved. Mathematical blocks normally run inline with
+ * The L05 assembly arbitrates PWM/DO after the independent branches; no ISR runs FBs. Mathematical blocks normally run inline with
  * their consuming control chain; their entries are planning slots.
  * X(name, enabled, period_ms, callback, context) */
 #define PRODUCT_FB_SCHEDULE_TASKS(X) \

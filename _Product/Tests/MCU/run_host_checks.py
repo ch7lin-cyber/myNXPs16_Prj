@@ -14,17 +14,18 @@ with tempfile.TemporaryDirectory() as tmp:
                        '_Product/Tests/Integration/test_product_fb_schedule_integration.c')
         exe = Path(tmp) / ('trace%d.exe' % enabled)
         cmd = ['gcc','-std=c99','-Wall','-Wextra','-Werror','-pedantic',
-               '-DPRODUCT_FB_CH0_TRACE_ENABLED=%d' % enabled]
+               '-DPRODUCT_FB_CH0_TRACE_ENABLED=%d' % enabled, '-DPRODUCT_FB_CH0_MOVING_AVERAGE_ENABLED=1', '-DFB_PID_TEST_BACKEND=1']
         for inc in (root/'_Product/Tests/Integration/Mocks',root/'_Product/Config',source,
                     root/'_Product/Source/L03_System',utility,
-                    utility.parent/'Alarm',
+                    utility.parent/'Alarm', utility.parent/'Control',
                     root/'_Modules/PlatformCore/L03_SystemPlatform/SystemService/DigitalInputService'):
             cmd += ['-I',str(inc)]
         cmd += [str(test)] + [str(source / name) for name in (
             'product_fb_schedule.c','product_fb_moving_average_adapter.c',
             'product_fb_schedule_integration.c','product_alarm_logic_adapter.c',
+            'product_channel_assembly.c','product_pid_controller_adapter.c',
             'product_pv_processing_adapter.c')]
-        cmd += [str(utility/'FbMovingAverage.c'),str(utility/'FbLogic.c'),
+        cmd += [str(utility.parent/'Control/FbPid.c'),str(utility/'FbMovingAverage.c'),str(utility/'FbLogic.c'),
                 str(utility.parent/'Alarm/FbAlarm.c'), str(utility/'FbLinearization.c'),
                 str(utility/'FbSignalLinearization.c'), str(utility/'FbInputSwitchOver.c'),
                 '-lm','-o',str(exe)]

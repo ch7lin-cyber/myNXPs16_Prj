@@ -9,8 +9,17 @@
 #include "product_temperature_input_types.h"
 #include "DigitalInputService.h"
 
-#define PRODUCT_FB_SCHEDULE_TASK_COUNT (20U)
+#define PRODUCT_FB_SCHEDULE_TASK_COUNT (22U)
 
+static ProductChannelAssembly g_ch0_assembly;
+static ProductPidControllerAdapter_t *g_ch0_controller;
+static ProductPidControllerInput_t g_control_input;
+static FbPidOutput_t g_control_output;
+static bool g_control_input_ready, g_assembly_review_required, g_assembly_pv_valid;
+static bool g_assembly_quality_seen;
+static uint32_t g_assembly_quality_revision;
+static void ProcessControlBranch(void *context, uint32_t elapsed_ms);
+static void ProcessAssemblyOutputs(void *context, uint32_t elapsed_ms);
 static ProductPvProcessingAdapter g_ch0_pv_processing;
 static uint32_t g_fb_now_ms;
 static bool g_sv_ready, g_sv_busy;
@@ -144,6 +153,12 @@ static bool ReadPidTestSample(void *context, ProductPidControllerInput_t *input)
     ProductPvSourceSample source={0};
     bool available;
     (void)context;
+    if(g_ch0_assembly.configured && g_ch0_controller==&g_ch0_pid_test) {
+        if(!ProductFbScheduleIntegration_ReadCh0ControlInput(NULL,input)) return false;
+        input->valid=input->valid && g_ch0_pid_test_mv>=0 && g_ch0_pid_test_mv<=1000;
+        g_ch0_pid_test_input=*input;
+        return true;
+    }
     available=ReadProcessingSample(NULL,0U,&source);
     input->sample_sequence=source.sequence;
     input->pv=source.value;
@@ -163,6 +178,7 @@ static bool ReadPidTestSample(void *context, ProductPidControllerInput_t *input)
 
 bool ProductFbScheduleIntegration_ConfigureCh0PidTest(bool enable, int32_t sv, int32_t mv)
 {
+    if (g_ch0_assembly.configured && (g_ch0_assembly.run || g_ch0_controller!=&g_ch0_pid_test)) return false;
     if (!g_ch0_pid_test.initialized || sv<FB_ALARM_LIMIT_MIN || sv>FB_ALARM_LIMIT_MAX ||
         mv<0 || mv>1000) return false;
     if (!PidSvInChannelRange(sv)) return false;
@@ -179,6 +195,10 @@ bool ProductFbScheduleIntegration_ConfigureCh0PidTest(bool enable, int32_t sv, i
 }
 bool ProductFbScheduleIntegration_ResetCh0PidTest(void)
 {
+    if(g_ch0_assembly.configured && g_ch0_controller==&g_ch0_pid_test) {
+        g_ch0_pid_test_reset=false;
+        return ProductFbScheduleIntegration_SetCh0Run(false);
+    }
     if (!ProductPidControllerAdapter_Reset(&g_ch0_pid_test)) return false;
     g_ch0_pid_test_reset=true; return true;
 }
@@ -314,6 +334,7 @@ bool ProductFbScheduleIntegration_BindChannelSvConsumer(uint8_t ch,
 #if PRODUCT_PID_CH0_TEST_ENABLED
     if (ch==0U && slot==PRODUCT_CHANNEL_SV_PID) return false;
 #endif
+    if(ch==0U && slot==PRODUCT_CHANNEL_SV_PID && g_ch0_assembly.configured) return false;
     if (consumer && (!consumer->validate || !consumer->commit ||
         (slot==PRODUCT_CHANNEL_SV_PID && !consumer->at_running))) return false;
     if (consumer && g_channel_sv[ch].configured &&
@@ -511,7 +532,7 @@ static void TraceCh0Process(void *context, uint32_t elapsed_ms)
 }
 #endif
 
-#define PRODUCT_FB_SCHEDULE_CH0_MOVING_AVERAGE_ENABLED true
+#define PRODUCT_FB_SCHEDULE_CH0_MOVING_AVERAGE_ENABLED (PRODUCT_FB_CH0_MOVING_AVERAGE_ENABLED != 0)
 #if PRODUCT_FB_CH0_TRACE_ENABLED
 #define PRODUCT_FB_SCHEDULE_CH0_MOVING_AVERAGE_CALLBACK TraceCh0Process
 #else
@@ -527,7 +548,9 @@ static void TraceCh0Process(void *context, uint32_t elapsed_ms)
 static const ProductFbScheduleTask_t g_tasks[] =
 {
     {true, 20U, ProcessCh0Pv, &g_ch0_pv_processing},
+    {true, PRODUCT_AL_PERIOD_MS, ProcessControlBranch, NULL},
     {true, PRODUCT_AL_PERIOD_MS, ProductAlarmLogicAdapter_Process, &g_alarm_logic},
+    {true, PRODUCT_AL_PERIOD_MS, ProcessAssemblyOutputs, NULL},
     PRODUCT_FB_SCHEDULE_TASKS(MAKE_TASK)
 };
 #undef MAKE_TASK
@@ -538,6 +561,17 @@ static const ProductFbScheduleTask_t g_tasks[] =
 bool ProductFbScheduleIntegration_Init(uint32_t now_ms)
 {
     ProductPvProcessingConfig pv_config={0};
+    /* Re-init must clear owned physical commands before forgetting routes. */
+    if(g_ch0_assembly.configured) {
+        if(!ProductChannelAssembly_Invalidate(&g_ch0_assembly,PRODUCT_ASSEMBLY_STOPPED) ||
+           !g_ch0_assembly.io.reserve(g_ch0_assembly.io.context,0,0)) return false;
+    }
+    if(g_ch0_controller && g_ch0_controller->initialized &&
+       !ProductPidControllerAdapter_Reset(g_ch0_controller)) return false;
+    ProductChannelAssembly_Init(&g_ch0_assembly);
+    g_assembly_quality_seen=false;
+    g_ch0_controller=NULL; g_control_input_ready=false; g_assembly_review_required=false;
+    g_control_input=(ProductPidControllerInput_t){0}; g_control_output=(FbPidOutput_t){0};
     g_sv_ready=false; g_sv_busy=false;
     for (unsigned ch=0;ch<PRODUCT_AL_CHANNEL_COUNT;++ch) {
         g_channel_sv[ch]=(ProductChannelSv){0};
@@ -582,8 +616,8 @@ bool ProductFbScheduleIntegration_Init(uint32_t now_ms)
             return false;
         g_sv_consumers[0][PRODUCT_CHANNEL_SV_PID]=(ProductChannelSvConsumer){
             ValidatePidTestSv,CommitPidTestSv,PidTestAtRunning,&g_ch0_pid_test};
-        if (!ProductAlarmLogicAdapter_SetPidStep(&g_alarm_logic,
-                ProcessCh0PidTest,&g_ch0_pid_test)) return false;
+        /* Fixed-MV test controller is a separate branch, never an Alarm child. */
+        g_ch0_controller=&g_ch0_pid_test;
     }
 #endif
 #if PRODUCT_FB_CH0_TRACE_ENABLED
@@ -650,6 +684,11 @@ static void DeliverConfigurationChanges(void)
         n->alarm_channels_reset=0U;
         pv_depends=g_ch0_pv_processing.config.source[0]==ch ||
             (g_ch0_pv_processing.config.switch_enabled && g_ch0_pv_processing.config.source[1]==ch);
+        if(ch==0U && g_ch0_assembly.configured) {
+            g_assembly_review_required=true;
+            (void)ProductChannelAssembly_Invalidate(&g_ch0_assembly,PRODUCT_ASSEMBLY_CONFIGURATION_CHANGED);
+            if(g_ch0_controller) (void)ProductPidControllerAdapter_Reset(g_ch0_controller);
+        }
         if (ch==0U) {
             (void)ProductFbMovingAverageAdapter_Reset(&g_ch0_moving_average_adapter);
             n->moving_average_reset=true;
@@ -686,8 +725,28 @@ void ProductFbScheduleIntegration_Process(uint32_t now_ms)
     bool source_valid;
     g_fb_now_ms=now_ms;
     DeliverConfigurationChanges();
+    /* Observe faults on every main-loop pass, even between 20ms FB releases.
+     * Otherwise a short Safety inhibit could clear and reapply the old PWM command. */
+    if(g_ch0_assembly.configured && !g_ch0_assembly.io_fault && !g_assembly_review_required) {
+        ProductSensorMeasurementSnapshot_t current;
+        bool available=ProductSensorMeasurementService_GetSnapshot(0,&current);
+        bool inhibited=g_ch0_assembly.io.inhibited(g_ch0_assembly.io.context);
+        bool usable=available && SnapshotUsable(&current) && current.configuration_range_valid &&
+            current.configuration_revision==g_notifications[0].configuration_revision &&
+            (uint32_t)(now_ms-current.processed_timestamp_ms)<=200U;
+        bool changed=available && g_assembly_quality_seen && current.quality_revision!=g_assembly_quality_revision;
+        if(inhibited || !usable || changed) {
+            ProductChannelAssemblyState reason=inhibited?PRODUCT_ASSEMBLY_SAFETY_INHIBIT:PRODUCT_ASSEMBLY_PV_INVALID;
+            if(g_ch0_assembly.run || g_ch0_assembly.state!=reason || changed) {
+                (void)ProductChannelAssembly_Invalidate(&g_ch0_assembly,reason);
+                if(g_ch0_controller) (void)ProductPidControllerAdapter_Reset(g_ch0_controller);
+            }
+        }
+        if(available) {g_assembly_quality_seen=true;g_assembly_quality_revision=current.quality_revision;}
+    }
 #if PRODUCT_PID_CH0_TEST_ENABLED
-    HandlePidTestSvRequest();
+    if(!g_ch0_assembly.configured || g_ch0_controller==&g_ch0_pid_test)
+        HandlePidTestSvRequest();
 #endif
     source_valid = ProductSensorMeasurementService_GetSnapshot(0U, &measurement);
     if (source_valid)
@@ -781,4 +840,150 @@ bool ProductFbScheduleIntegration_GetCh0Diagnostics(
 {
     return ProductFbMovingAverageAdapter_GetDiagnostics(
         &g_ch0_moving_average_adapter, diagnostics);
+}
+
+
+/* One cooperative scan: Control || (Alarm -> Logic), followed by output policy. */
+bool ProductFbScheduleIntegration_ReadCh0ControlInput(void *context, ProductPidControllerInput_t *input)
+{
+    (void)context;
+    if(!input || !g_control_input_ready) return false;
+    *input=g_control_input; return true;
+}
+static ProductChannelSvResult ValidateAssemblySv(void *context,int32_t sv)
+{
+    ProductPidControllerAdapter_t *c=context;
+    (void)sv;
+    return c && c->initialized?PRODUCT_CHANNEL_SV_OK:PRODUCT_CHANNEL_SV_CONSUMER_REJECTED;
+}
+static void CommitAssemblySv(void *context,int32_t sv) { (void)context;(void)sv; }
+static bool AssemblyAtRunning(void *context) {return ProductPidControllerAdapter_IsAutoTuneRunning(context);}
+bool ProductFbScheduleIntegration_BindCh0Controller(ProductPidControllerAdapter_t *c)
+{
+    if(!g_sv_ready || g_sv_busy || g_ch0_assembly.run || !c || !c->initialized ||
+       c->sample_provider!=ProductFbScheduleIntegration_ReadCh0ControlInput ||
+       (g_ch0_controller && ProductPidControllerAdapter_IsAutoTuneRunning(g_ch0_controller))) return false;
+    if(g_ch0_controller && !ProductPidControllerAdapter_Reset(g_ch0_controller)) return false;
+    if(!ProductPidControllerAdapter_Reset(c)) return false;
+    g_ch0_controller=c;
+    g_sv_consumers[0][PRODUCT_CHANNEL_SV_PID]=(ProductChannelSvConsumer){
+        ValidateAssemblySv,CommitAssemblySv,AssemblyAtRunning,c};
+    return true;
+}
+bool ProductFbScheduleIntegration_SetCh0AssemblyIo(const ProductChannelAssemblyIo *io)
+{ return g_sv_ready && ProductChannelAssembly_SetIo(&g_ch0_assembly,io); }
+static bool AssemblySourceLegal(const ProductAlSource_t *s)
+{
+    return s->kind==PRODUCT_AL_SOURCE_ZERO || s->kind==PRODUCT_AL_SOURCE_ONE ||
+        (s->kind==PRODUCT_AL_SOURCE_ALARM && s->channel<PRODUCT_AL_CHANNEL_COUNT && s->index<PRODUCT_AL_ALARMS_PER_CHANNEL) ||
+        (s->kind==PRODUCT_AL_SOURCE_LOGIC && s->index<PRODUCT_AL_LOGIC_COUNT);
+}
+bool ProductFbScheduleIntegration_ConfigureCh0Assembly(const ProductChannelAssemblyConfig *c)
+{
+    ProductSensorMeasurementSnapshot_t s;
+    if(!g_sv_ready || g_sv_busy || !c || !AssemblySourceLegal(&c->do_source) ||
+       (c->trip_enabled && !AssemblySourceLegal(&c->trip_source)) ||
+       !ProductSensorMeasurementService_GetSnapshot(0,&s) || !s.configuration_range_valid ||
+       s.configuration_minimum>s.configuration_maximum || !IsTemperatureSensor(s.sensor_type) || !g_configuration_seen[0] ||
+       s.configuration_revision!=g_notifications[0].configuration_revision) return false;
+    if(!ProductChannelAssembly_Configure(&g_ch0_assembly,c)) return false;
+    g_assembly_review_required=false;
+    g_assembly_quality_seen=true; g_assembly_quality_revision=s.quality_revision;
+    if(g_ch0_controller && !ProductPidControllerAdapter_Reset(g_ch0_controller)) {
+        (void)ProductChannelAssembly_Invalidate(&g_ch0_assembly,PRODUCT_ASSEMBLY_CONTROL_INVALID); return false;
+    }
+    return true;
+}
+bool ProductFbScheduleIntegration_SetCh0Run(bool run)
+{
+    ProductSensorMeasurementSnapshot_t s;
+    if(g_sv_busy) return false;
+    if(run && (!g_sv_ready || !g_ch0_controller || !g_ch0_controller->initialized ||
+       g_assembly_review_required || !g_channel_sv[0].configured ||
+       !ProductSensorMeasurementService_GetSnapshot(0,&s) || !SnapshotUsable(&s) ||
+       !s.configuration_range_valid || s.configuration_revision!=g_notifications[0].configuration_revision ||
+       g_channel_sv[0].target<s.configuration_minimum || g_channel_sv[0].target>s.configuration_maximum ||
+       !g_ch0_assembly.io.inhibited || g_ch0_assembly.io.inhibited(g_ch0_assembly.io.context))) return false;
+    if(run && g_ch0_assembly.run) return true;
+    if(!run) {
+        bool stopped=ProductChannelAssembly_SetRun(&g_ch0_assembly,false);
+        bool reset=!g_ch0_controller || ProductPidControllerAdapter_Reset(g_ch0_controller);
+        return stopped && reset;
+    }
+    /* Reset before accepting Run; no integral or AT history from a previous run. */
+    if(g_ch0_controller && !ProductPidControllerAdapter_Reset(g_ch0_controller)) return false;
+    return ProductChannelAssembly_SetRun(&g_ch0_assembly,run);
+}
+bool ProductFbScheduleIntegration_GetCh0Assembly(ProductChannelAssembly *out)
+{if(!out || !g_sv_ready) return false;*out=g_ch0_assembly;return true;}
+static bool ReadAssemblyBoolean(const ProductAlSource_t *s,bool *valid,bool *value)
+{
+    FbAlarmOutput_t alarm; FbLogicOutput_t logic;
+    *valid=false;*value=false;
+    if(s->kind==PRODUCT_AL_SOURCE_ZERO || s->kind==PRODUCT_AL_SOURCE_ONE) {
+        *valid=true;*value=s->kind==PRODUCT_AL_SOURCE_ONE;return true;
+    }
+    if(s->kind==PRODUCT_AL_SOURCE_ALARM && ProductAlarmLogicAdapter_GetAlarm(&g_alarm_logic,s->channel,s->index,&alarm)) {
+        *valid=g_alarm_logic.alarms[s->channel][s->index].enabled &&
+            (alarm.status==FB_ALARM_STATUS_OK || alarm.status==FB_ALARM_STATUS_RESET || alarm.status==FB_ALARM_STATUS_RESET_REJECTED);
+        *value=alarm.alarm_active; return true;
+    }
+    if(s->kind==PRODUCT_AL_SOURCE_LOGIC && ProductAlarmLogicAdapter_GetLogic(&g_alarm_logic,s->index,&logic,valid)) {
+        *valid=*valid && g_alarm_logic.logic[s->index].enabled && logic.status==FB_LOGIC_STATUS_OK;
+        *value=logic.value!=0;return true;
+    }
+    return false;
+}
+static void ProcessControlBranch(void *context,uint32_t ms)
+{
+    ProductPvSourceSample source={0}; ProductSensorMeasurementSnapshot_t s;
+    bool valid,inhibited;
+    (void)context;
+    if(!g_ch0_assembly.configured) {
+#if PRODUCT_PID_CH0_TEST_ENABLED
+        ProcessCh0PidTest(&g_ch0_pid_test,ms);
+#endif
+        return;
+    }
+    g_assembly_pv_valid=ReadProcessingSample(NULL,0,&source) && source.valid &&
+        (uint32_t)(g_fb_now_ms-source.timestamp_ms)<=200U &&
+        ProductSensorMeasurementService_GetSnapshot(0,&s) && s.configuration_range_valid &&
+        s.configuration_revision==g_notifications[0].configuration_revision &&
+        !g_assembly_review_required;
+    valid=g_assembly_pv_valid && g_channel_sv[0].configured &&
+        g_channel_sv[0].target>=s.configuration_minimum && g_channel_sv[0].target<=s.configuration_maximum;
+    /* A quality generation catches an invalid interval missed between releases. */
+    if(ProductSensorMeasurementService_GetSnapshot(0,&s)) {
+        if(g_assembly_quality_seen && s.quality_revision!=g_assembly_quality_revision) {
+            (void)ProductChannelAssembly_Invalidate(&g_ch0_assembly,PRODUCT_ASSEMBLY_PV_INVALID);
+            if(g_ch0_controller) (void)ProductPidControllerAdapter_Reset(g_ch0_controller);
+        }
+        g_assembly_quality_seen=true; g_assembly_quality_revision=s.quality_revision;
+    }
+    inhibited=g_ch0_assembly.io.inhibited(g_ch0_assembly.io.context);
+    if(!g_assembly_pv_valid || inhibited) {
+        (void)ProductChannelAssembly_Invalidate(&g_ch0_assembly,inhibited?PRODUCT_ASSEMBLY_SAFETY_INHIBIT:PRODUCT_ASSEMBLY_PV_INVALID);
+        if(g_ch0_controller) (void)ProductPidControllerAdapter_Reset(g_ch0_controller);
+    }
+    g_control_input=(ProductPidControllerInput_t){source.sequence,source.value,g_channel_sv[0].target,
+        g_ch0_assembly.run,false,valid && !inhibited};
+    g_control_input_ready=true;g_control_output=(FbPidOutput_t){0};
+    if(!g_ch0_controller) return;
+#if PRODUCT_PID_CH0_TEST_ENABLED
+    if(g_ch0_controller==&g_ch0_pid_test) ProcessCh0PidTest(g_ch0_controller,ms);
+    else
+#endif
+        ProductPidControllerAdapter_Process(g_ch0_controller,ms);
+    g_control_output=g_ch0_controller->output;
+}
+static void ProcessAssemblyOutputs(void *context,uint32_t ms)
+{
+    bool tv=true,t=false,dv=false,d=false,was_run=g_ch0_assembly.run;
+    (void)context;(void)ms;
+    if(!g_ch0_assembly.configured) return;
+    if(g_ch0_assembly.config.trip_enabled) (void)ReadAssemblyBoolean(&g_ch0_assembly.config.trip_source,&tv,&t);
+    (void)ReadAssemblyBoolean(&g_ch0_assembly.config.do_source,&dv,&d);
+    ProductChannelAssembly_Process(&g_ch0_assembly,g_control_input_ready && g_assembly_pv_valid,
+        g_ch0_assembly.io.inhibited(g_ch0_assembly.io.context),&g_control_output,tv,t,dv,d);
+    if(was_run && !g_ch0_assembly.run && g_ch0_controller) (void)ProductPidControllerAdapter_Reset(g_ch0_controller);
 }

@@ -1492,6 +1492,35 @@ static void TestMeasurementQualityRegisters(void)
     assert(!ProductModbusRegisterAdapter_SetMeasurementQuality(4U,0U,0U,0U,0U,0U));
 }
 
+static void TestAssemblyOutputOwnership(void)
+{
+    ModbusSlaveRegisterInterface_t it; DigitalOutputState_t d;
+    uint16_t writes[3]={123,200,PRODUCT_MODBUS_PWM_UPDATE_NEXT_CYCLE};
+    ProductModbusRegisterAdapter_GetInterface(&it);
+    ProductModbusRegisterAdapter_DiscardPendingPwmConfig();
+    assert(ProductModbusRegisterAdapter_ReserveAssemblyOutputs(1,1));
+    assert(it.write_single_register(it.context,0x1301,300)==MODBUS_EXCEPTION_ILLEGAL_DATA_VALUE);
+    assert(it.write_multiple_registers(it.context,0x1300,writes,3)==MODBUS_EXCEPTION_ILLEGAL_DATA_VALUE);
+    assert(ProductModbusRegisterAdapter_GetPwmPendingMask()==0);
+    assert(DigitalOutputService_GetState(&d));
+    assert(it.write_single_register(it.context,PRODUCT_MODBUS_DO_STATE_MASK_ADDRESS,
+        (uint16_t)(d.active_mask ^ 1U))==MODBUS_EXCEPTION_ILLEGAL_DATA_VALUE);
+    assert(it.write_single_register(it.context,PRODUCT_MODBUS_DO_STATE_MASK_ADDRESS,
+        (uint16_t)(d.active_mask ^ 2U))==MODBUS_EXCEPTION_NONE);
+    assert(it.write_single_register(it.context,PRODUCT_MODBUS_DO_APPLY_KEY_ADDRESS,
+        PRODUCT_MODBUS_DO_APPLY_KEY_VALUE)==MODBUS_EXCEPTION_NONE);
+    assert(it.write_single_register(it.context,0x1304,400)==MODBUS_EXCEPTION_NONE);
+    assert(it.write_single_register(it.context,PRODUCT_MODBUS_PWM_APPLY_KEY_ADDRESS,
+        PRODUCT_MODBUS_PWM_APPLY_KEY_VALUE)==MODBUS_EXCEPTION_NONE);
+    /* Taking ownership refuses a pending command; it never silently discards it. */
+    assert(it.write_single_register(it.context,0x1304,450)==MODBUS_EXCEPTION_NONE);
+    assert(!ProductModbusRegisterAdapter_ReserveAssemblyOutputs(3,1));
+    ProductModbusRegisterAdapter_DiscardPendingPwmConfig();
+    assert(ProductModbusRegisterAdapter_ReserveAssemblyOutputs(0,0));
+    assert(it.write_single_register(it.context,0x1301,300)==MODBUS_EXCEPTION_NONE);
+    ProductModbusRegisterAdapter_DiscardPendingPwmConfig();
+}
+
 int main(void)
 {
     /* Production images must not expose the SafetyTest command region. */
@@ -1603,6 +1632,7 @@ int main(void)
     TestRotarySwitchRegisters();
     TestLowVoltageRegisters();
     TestMeasurementQualityRegisters();
+    TestAssemblyOutputOwnership();
     return 0;
 }
 

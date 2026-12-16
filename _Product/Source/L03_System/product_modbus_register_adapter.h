@@ -16,6 +16,9 @@
 extern "C" {
 #endif
 
+/* One product assembly owner; main-loop atomic mask replacement. FC06/10 Apply
+ * rejects owned PWM/DO channels before touching any hardware. */
+bool ProductModbusRegisterAdapter_ReserveAssemblyOutputs(uint16_t pwm_mask, uint16_t do_mask);
 #define PRODUCT_MODBUS_TEMPERATURE_INPUT_BASE_ADDRESS        (0x1000U)
 #define PRODUCT_MODBUS_TEMPERATURE_INPUT_COUNT                (4U)
 #define PRODUCT_MODBUS_TEMPERATURE_INPUT_INSTANCE_STRIDE     (0x0010U)

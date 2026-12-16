@@ -46,6 +46,28 @@
 #include "product_can_test.h"
 #include "product_temperature_input_types.h"
 
+
+#if !PRODUCT_SAFETY_TEST_EVK
+static bool AssemblyWritePwm(void *context,uint8_t channel,uint16_t duty)
+{ (void)context; return PwmOutputService_SetCommand(channel,duty)==PWM_OUTPUT_STATUS_OK; }
+static bool AssemblyWriteDo(void *context,uint8_t channel,bool active)
+{ (void)context; return DigitalOutputService_SetChannel(channel,active)==DIGITAL_OUTPUT_STATUS_OK; }
+static bool AssemblyInhibited(void *context)
+{ (void)context; return SafetyConfigurationEventConsumer_IsOutputInhibited(0U); }
+static bool AssemblyReserve(void *context,uint16_t pwm_mask,uint16_t do_mask)
+{
+    unsigned ch; DigitalOutputState_t d;
+    (void)context;
+    for(ch=0;ch<4;++ch) if(pwm_mask & (1U<<ch)) {
+        PwmOutputState_t p;
+        if(!PwmOutputService_GetState((uint8_t)ch,&p)) return false;
+    }
+    if(do_mask && (!DigitalOutputService_GetState(&d) || (do_mask & ~d.valid_mask))) return false;
+    return ProductModbusRegisterAdapter_ReserveAssemblyOutputs(pwm_mask,do_mask);
+}
+
+ #endif
+
 static bool g_last_pwm_inhibited[4U] = {true, true, true, true};
 static uint16_t g_adc_poll_elapsed_ms;
 static uint16_t g_adc_recovery_elapsed_ms;
@@ -562,6 +584,12 @@ bool ProductApplication_Init(void)
     {
         return false;
     }
+    {
+        const ProductChannelAssemblyIo io={AssemblyWritePwm,AssemblyWriteDo,
+            AssemblyReserve,AssemblyInhibited,NULL};
+        if(!ProductFbScheduleIntegration_SetCh0AssemblyIo(&io)) return false;
+    }
+
 #endif
     return true;
 }

@@ -1,5 +1,7 @@
 # CH0 PID 固定 MV 串接測試
 
+> 2026-12-16：舊固定MV測試API保持相容，但排程改為獨立Control分支。新增CH0組裝可在明確綁定後把測試MV交給PWM；未Configure仍無實體輸出。固定MV依然不是正式PID。詳見 [組裝說明](../功能類/L05_CHANNEL_ASSEMBLY.md) 與 [驗證紀錄](L05_CHANNEL_ASSEMBLY_TEST_REPORT.md)。
+
 ## 摘要
 
 2026-11-02 容量設定修正：使用者啟用 PID 測試後出現 `APP payload exceeds OTA1 capacity`。其連結命令含 GCC `-flto -O0`，而 `-Os`／`-flto` 另以 `-Xlinker` 傳給 ld。本次將 Debug／Release 的 MCU C Linker「Link-time optimization level」明確設為 Optimize for size（GCC `-Os`），並移除誤放在 ld 參數中的兩項旗標；Debug C Compiler 也明確選擇 Optimize for size。這是修正 LTO 設定，尚無重建後映像可證明容量已通過。
@@ -35,7 +37,7 @@ PRODUCT_PID_CH0_TEST_ENABLED=1
 
 ## 呼叫位置與週期
 
-沿用目前 20ms Alarm／Logic callback 的順序：Alarm → 前半 Logic → **CH0 PID adapter** → 後半 Logic。沒有新增 PID 排程項目，也不在其他位置重複呼叫 adapter。每次接收該 callback 提供的實際 elapsed_ms。
+目前20ms產品順序為 **Control callback（CH0 PID adapter）** → Alarm／Logic callback → 輸出仲裁callback。Controller不註冊為Alarm adapter的pid_step，不在其他位置重複運算；每次接收Control callback提供的實際elapsed_ms。未ConfigureCh0Assembly時，本頁測試仍只產生診斷、不寫PWM。
 
 PV 來源為 CH0 的原始 Sensor Snapshot。L05 檢查溫度型別、valid、input_error、conversion_flags、處理時間戳有效性及 200ms 資料年齡；來源取得失敗不補假 PV。原始時間戳與序號共同保留，重複發布不能刷新有效期限。此時間戳沿用「樣本首次處理時間」，不是 ADC 精確擷取時間。
 
