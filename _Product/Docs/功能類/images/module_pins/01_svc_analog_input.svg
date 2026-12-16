@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1090" viewBox="0 0 1600 1090">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40.0" y="61.4" font-family="Noto Sans CJK TC,sans-serif" font-size="36" fill="#16364B">SVC_ANALOG_INPUT</text>
+<text x="40.0" y="100.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">L03 類比量測服務｜僅顯示資料輸出</text>
+<text x="1090.0" y="153.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">輸出／中繼資料</text>
+<rect x="540" y="175" width="480" height="830" fill="#EDF6F8" stroke="#A5C8D2" stroke-width="2"/>
+<rect x="540" y="175" width="480" height="70" fill="#16364B" stroke="#16364B" stroke-width="2"/>
+<text x="643.2" y="221.2" font-family="Noto Sans CJK TC,sans-serif" font-size="28" fill="white">SVC_ANALOG_INPUT</text>
+<text x="697.7" y="551.5" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">ADC 量測／校正</text>
+<text x="638.1" y="594.5" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">TC／RTD 轉換、冷接點補償</text>
+<text x="621.7" y="637.5" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">median／IIR、品質與過期管理</text>
+<text x="604.8" y="680.5" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">對應 SensorMeasurementService</text>
+<path d="M1020,203 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,203 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="203.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">PV</text>
+<text x="1090.0" y="231.2" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">engineering_value｜0.001°C</text>
+<path d="M1020,273 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,273 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="273.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">VALID</text>
+<text x="1090.0" y="301.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">valid｜另須檢查品質與年齡</text>
+<path d="M1020,343 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,343 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="343.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">QUALITY</text>
+<text x="1090.0" y="371.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">quality_flags／input_error</text>
+<path d="M1020,413 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,413 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="413.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">CONVERSION</text>
+<text x="1090.0" y="441.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">conversion_flags</text>
+<path d="M1020,483 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,483 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="483.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">SAMPLE_ID</text>
+<text x="1090.0" y="511.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">sample_sequence</text>
+<path d="M1020,553 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,553 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="553.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">TIME</text>
+<text x="1090.0" y="581.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">processed_timestamp_ms／valid</text>
+<path d="M1020,623 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,623 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="623.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">AGE</text>
+<text x="1090.0" y="651.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">sample_age_ms</text>
+<path d="M1020,693 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,693 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="693.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">SENSOR_TYPE</text>
+<text x="1090.0" y="721.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">sensor_type</text>
+<path d="M1020,763 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,763 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="763.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">RANGE</text>
+<text x="1090.0" y="791.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">configuration_minimum／maximum</text>
+<path d="M1020,833 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,833 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="833.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">RANGE_VALID</text>
+<text x="1090.0" y="861.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">configuration_range_valid</text>
+<path d="M1020,903 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,903 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="903.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">CONFIG_REV</text>
+<text x="1090.0" y="931.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">configuration_revision</text>
+<path d="M1020,973 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,973 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="973.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">QUALITY_REV</text>
+<text x="1090.0" y="1001.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">quality_revision</text>
+<text x="40.0" y="1043.0" font-family="Noto Sans CJK TC,sans-serif" font-size="20" fill="#546D7D">這是上層使用視圖；硬體擷取、CJC、Sensor Type 設定屬服務內部／設定面，不畫成此圖輸入接腳。</text>
+</svg>

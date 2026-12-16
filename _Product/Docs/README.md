@@ -91,3 +91,8 @@
 
 - [Control／Alarm／Logic 併行與輸出組裝](功能類/L05_CHANNEL_ASSEMBLY.md)
 - [Host驗證與待板測](測試類/L05_CHANNEL_ASSEMBLY_TEST_REPORT.md)
+
+## 模組命名與接腳圖（2026-12-17）
+
+- [SVC／FB／APP 命名與六張接腳圖](功能類/MODULE_NAMING_AND_PIN_DIAGRAMS.md)：類比只有輸出；PWM／DO 分開且只有輸入；PID／Alarm／Logic 雙向接腳。
+

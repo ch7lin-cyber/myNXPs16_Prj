@@ -133,3 +133,8 @@ MV 輸入必須是0～1000；非法值阻止輸出，不偷偷截斷。對 MV>0�
 - 正式 CKLIB／AT 數值與穩定度、實體 PWM／DO 波形、斷線實板恢復、下載／重啟、Flash／SRAM／堆疊餘量、最差執行時間。
 - CH1～CH3 的多控制迴路、輸出資源分配、組裝配置的 NVM／Register Map／Python 實板操作。
 - 若要修改「停機後自動恢復」或「保留／清除 AT 結果」，應另訂產品政策及測試，不把目前 STOP 策略默默改成自啟。
+
+## 圖面命名補充（2026-12-17）
+
+採用 `SVC_`（L03服務）、`FB_`（L04共用運算）、`APP_`（L05產品組裝）前綴。PWM／DO 的上層命令視圖分別稱 `APP_PWM_OUTPUT`／`APP_DO_OUTPUT`，僅畫輸入接腳；兩者目前仍由本頁的 `ProductChannelAssembly` 共用仲裁，未拆成獨立故障域。詳見 [模組命名與接腳圖](MODULE_NAMING_AND_PIN_DIAGRAMS.md)。
+

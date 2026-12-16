@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="810" viewBox="0 0 1600 810">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40.0" y="61.4" font-family="Noto Sans CJK TC,sans-serif" font-size="36" fill="#16364B">FB_PID</text>
+<text x="40.0" y="100.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">L04 共用功能塊｜APP_CONTROL_LOOP 內的運算核心</text>
+<text x="40.0" y="153.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">輸入／設定／命令</text>
+<text x="1090.0" y="153.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">輸出／中繼資料</text>
+<rect x="540" y="175" width="480" height="550" fill="#EDF6F8" stroke="#A5C8D2" stroke-width="2"/>
+<rect x="540" y="175" width="480" height="70" fill="#16364B" stroke="#16364B" stroke-width="2"/>
+<text x="732.7" y="221.2" font-family="Noto Sans CJK TC,sans-serif" font-size="28" fill="white">FB_PID</text>
+<text x="700.9" y="411.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">FbPid_Execute</text>
+<text x="681.1" y="454.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">PV／SV 與控制模式</text>
+<text x="675.4" y="497.4" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">Controller／AT 後端</text>
+<text x="644.3" y="540.5" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">L05 Adapter 管理資料年齡</text>
+<text x="40.0" y="203.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">PV</text>
+<text x="40.0" y="231.2" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">pv｜0.001°C</text>
+<path d="M495,203 H540" stroke="#00778A" stroke-width="3"/><path d="M540,203 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="273.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">SV</text>
+<text x="40.0" y="301.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">sv｜0.001°C</text>
+<path d="M495,273 H540" stroke="#00778A" stroke-width="3"/><path d="M540,273 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="343.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">ENABLE</text>
+<text x="40.0" y="371.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">enable｜bool</text>
+<path d="M495,343 H540" stroke="#00778A" stroke-width="3"/><path d="M540,343 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="413.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">VALID</text>
+<text x="40.0" y="441.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">valid｜bool</text>
+<path d="M495,413 H540" stroke="#00778A" stroke-width="3"/><path d="M540,413 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="483.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">RESET</text>
+<text x="40.0" y="511.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">reset｜上升緣</text>
+<path d="M495,483 H540" stroke="#00778A" stroke-width="3"/><path d="M540,483 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="553.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">DT</text>
+<text x="40.0" y="581.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">elapsed_ms｜ms</text>
+<path d="M495,553 H540" stroke="#00778A" stroke-width="3"/><path d="M540,553 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="623.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">CONFIG</text>
+<text x="40.0" y="651.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">mode／action／AT timing</text>
+<path d="M495,623 H540" stroke="#00778A" stroke-width="3"/><path d="M540,623 l-11,-6 v12 z" fill="#00778A"/>
+<text x="40.0" y="693.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">PARAMETERS</text>
+<text x="40.0" y="721.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">PB／TI／TD／MV limits 等</text>
+<path d="M495,693 H540" stroke="#00778A" stroke-width="3"/><path d="M540,693 l-11,-6 v12 z" fill="#00778A"/>
+<path d="M1020,308 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,308 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="308.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">MV1 / MV2</text>
+<text x="1090.0" y="336.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">mv[0]／mv[1]｜0～1000</text>
+<path d="M1020,378 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,378 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="378.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">MV_COUNT</text>
+<text x="1090.0" y="406.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">mv_count｜有效輸出數</text>
+<path d="M1020,448 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,448 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="448.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">VALID</text>
+<text x="1090.0" y="476.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">valid</text>
+<path d="M1020,518 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,518 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="518.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">AT_DONE</text>
+<text x="1090.0" y="546.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">auto_tune_completed</text>
+<path d="M1020,588 H1065" stroke="#00778A" stroke-width="3"/><path d="M1065,588 l-11,-6 v12 z" fill="#00778A"/>
+<text x="1090.0" y="588.8" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#00778A">STATUS</text>
+<text x="1090.0" y="616.1" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">status／backend_error</text>
+<text x="40.0" y="763.0" font-family="Noto Sans CJK TC,sans-serif" font-size="20" fill="#546D7D">CONFIG／PARAMETERS 是初始化與 SetParameter 設定面；sequence 是 L05 Adapter 中繼資料，不是 L04 運算腳。</text>
+</svg>
