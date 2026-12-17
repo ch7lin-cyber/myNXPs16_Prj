@@ -61,7 +61,7 @@ PV溫度刻度為0.001°C；例如25123代表25.123°C。Snapshot也提供`valid
 | Standby Band | 待機解除條件 | `standby_band` |
 | Options | 待機、反向與峰值紀錄 | `options` |
 
-運算函式為`FbAlarm_Execute(instance, config, input, output)`。圖上Reset／Clear Peak是運行中的命令訊號，不是固定配置。L05檢查有效門檻是否在來源量程內；`valid=false`不代表正常無警報，須看status。Control STOP不是Alarm輸入，因此兩條應用迴路可獨立運行。
+運算函式為`FbAlarm_Execute(instance, config, input, output)`。圖上Reset／Clear Peak是運行中的命令訊號，不是固定配置。L05的目標政策改為：**有效門檻越界時，自動修正為 MAX／MIN（高於 MAX 修正為 MAX，低於 MIN 修正為 MIN）**。此為待實作的設計變更，目前程式仍採越界阻擋；`valid=false`不代表正常無警報，須看status。Control STOP不是Alarm輸入，因此兩條應用迴路可獨立運行。
 
 ## 4. FB_LOGIC：L04布林邏輯
 
@@ -109,7 +109,7 @@ L05讀PV及其`configuration_minimum／maximum`，驗證SV／來源；再產生L
 | CH0 Alarm PV來源 | 選raw或processed PV | `SetCh0AlarmPvSource()`；預設raw |
 | Logic來源映射 | 四輸入分別取Alarm／Logic／DI／常數 | `SetLogic()`的sources[] |
 | Logic參數 | Operator／反向／ON／OFF Delay | 傳入`FbLogicConfig_t` |
-| 量程與相容性政策 | 更新範圍、阻止超界Alarm及依賴Logic恢復 | `NotifyChannelConfigurationChanged()`、`AlarmFitsRange()` |
+| 量程與相容性政策 | **有效門檻越界時自動修正為 MAX／MIN**；目前越界阻擋邏輯待配合修改 | `NotifyChannelConfigurationChanged()`、`AlarmFitsRange()` |
 
 來源品質／量程／時間先由L05判定；Alarm與Logic結果交給輸出組裝。一般結果不串到Controller enable。若產品需要「警報＋加熱中→停機」，在輸出仲裁明確啟用Trip。
 
@@ -158,7 +158,7 @@ DO不需要MV比例、PWM週期或一般Control Run輸入。合法的Alarm／Log
 | 同一來源PV | APP_ALARM_LOGIC → FB_ALARM.process_value | ReadAlarmSample；本例採raw PV |
 | Snapshot品質／時間／世代 | 兩個L05應用 | 按各應用實際欄位檢查型別、新鮮度、invalid與設定；不直接補成L04新接腳 |
 | Snapshot.PV_MIN／PV_MAX | APP_CONTROL_LOOP量程檢查 | 驗證SV與來源，決定是否可Run／valid |
-| Snapshot.PV_MIN／PV_MAX | APP_ALARM_LOGIC量程檢查 | 檢查絕對／相對有效門檻，設定alarm_blocked |
+| Snapshot.PV_MIN／PV_MAX | APP_ALARM_LOGIC量程檢查 | **有效門檻越界時自動修正為 MAX／MIN**（目標設計；目前程式仍設定alarm_blocked） |
 | FB_PID.mv[0／1] | APP_PWM_OUTPUT.CONTROL_MV | 連同valid／status／mv_count交付仲裁 |
 | FB_ALARM.alarm_active | FB_LOGIC.inputs[n] | L05依sources[]解析並管理有效性 |
 | FB_LOGIC.value | APP_DO_OUTPUT.BOOL_COMMAND | 連同L05 valid交付；也可以配置直接取Alarm |
@@ -176,7 +176,7 @@ DO不需要MV比例、PWM週期或一般Control Run輸入。合法的Alarm／Log
 |---|---|---|---|
 | PV_MIN／PV_MAX | 0.001°C | Sensor Type → Snapshot → L05 Control／Alarm量程檢查 | 已存在並使用 |
 | SV合法範圍 | 0.001°C | 目前以Snapshot名目量程驗證目標，並檢查相對Alarm門檻 | 已存在；未另發明一組User SV Limit欄位 |
-| Alarm High／Low | 0.001°C或相對溫度偏差 | Alarm配置；由L05驗證有效門檻 | 保留原參數，不隨型別自動改值 |
+| Alarm High／Low | 0.001°C或相對溫度偏差 | Alarm配置；由L05驗證有效門檻 | **目標：越界時自動修正為 MAX／MIN**；目前程式尚未實作 |
 | Controller MV1／MV2 Low／High | 功率／百分比域 | Controller參數設定 | 與PV量程獨立；正式後端契約另驗證 |
 | PWM Output Low／High | 0～1000＝0～100% | ProductChannelAssembly配置，正MV輸出映射 | 單獨配置，未由Controller結果自動同步 |
 | DO | 0／1 | 布林命令 | 不使用溫度或功率上下限 |
@@ -191,7 +191,7 @@ DO不需要MV比例、PWM週期或一般Control Run輸入。合法的Alarm／Log
 ### K→T的具體例子
 
 1. Snapshot的PV_MAX由1300000變400000（1300°C→400°C），隨設定世代交給L05。
-2. SV=600000（600°C）超出新範圍，不能直接恢復Control；原Alarm High=900000也會被blocked。
+2. SV=600000（600°C）超出新範圍，不能直接恢復Control。Alarm High=900000（900°C）依新政策應**自動修正為 MAX=400000（400°C）**；低於 MIN 的有效門檻則**自動修正為 MIN**。相對警報須先由SV換算有效門檻，修正後再反算偏差參數；不可直接把偏差值當作絕對溫度截限。目前程式仍採blocked，此自動修正政策尚待實作。
 3. Controller MV的百分比域仍為0～1000；不會因400°C就改成0～400。
 4. PWM的Low=100、High=900仍是10%～90%的正值映射範圍；MV=500時輸出500，MV=0仍為0。
 

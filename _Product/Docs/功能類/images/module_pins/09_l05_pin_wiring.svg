@@ -62,8 +62,8 @@
 <circle cx="1300" cy="890" r="5" fill="#00778A"/>
 <text x="1190" y="885.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">RESULT</text>
 <text x="710" y="799.15" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">SV／VALID／DT → Alarm；DI 可接 Logic 其他輸入</text>
-<text x="710" y="1037.6" font-family="Noto Sans CJK TC,sans-serif" font-size="24" fill="#5366AB">L05：AlarmFitsRange 檢查有效門檻</text>
-<text x="710" y="1076.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#5366AB">超界先 blocked；不自動縮放 High／Low</text>
+<text x="710" y="1037.6" font-family="Noto Sans CJK TC,sans-serif" font-size="24" fill="#5366AB" font-weight="700">L05：有效門檻越界，自動修正 MAX／MIN</text>
+<text x="710" y="1076.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#5366AB">目標政策；目前 blocked 邏輯待修改</text>
 <rect x="1610" y="810" width="450" height="280" fill="#EDF6F8" stroke="#9CBFC9" stroke-width="2"/><rect x="1610" y="810" width="450" height="52" fill="#16364B"/>
 <text x="1626" y="846.9" font-family="Noto Sans CJK TC,sans-serif" font-size="26" fill="white">APP_DO_OUTPUT（L05）</text>
 <circle cx="1610" cy="890" r="5" fill="#00778A"/>
