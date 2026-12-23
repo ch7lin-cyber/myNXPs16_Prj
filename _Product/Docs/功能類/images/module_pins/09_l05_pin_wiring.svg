@@ -19,7 +19,7 @@
 <text x="62" y="616.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">CONFIG／QUALITY_REV</text>
 <circle cx="390" cy="615" r="5" fill="#00778A"/>
 <text x="280" y="610.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A"></text>
-<text x="62" y="705.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#16364B">輸出為完整 Snapshot</text>
+<text x="62" y="705.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#16364B">資料來源：唯讀 Snapshot</text>
 <rect x="690" y="150" width="660" height="400" fill="#F2F5FC" stroke="#9CBFC9" stroke-width="2"/><rect x="690" y="150" width="660" height="52" fill="#5366AB"/>
 <text x="706" y="186.9" font-family="Noto Sans CJK TC,sans-serif" font-size="26" fill="white">APP_CONTROL_LOOP（L05）</text>
 <rect x="870" y="250" width="300" height="185" fill="#EDF6F8" stroke="#9CBFC9" stroke-width="2"/><rect x="870" y="250" width="300" height="52" fill="#16364B"/>
@@ -35,7 +35,7 @@
 <text x="710" y="231.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#16364B">SV／Run／DT → 對應運算引腳</text>
 <text x="710" y="492.6" font-family="Noto Sans CJK TC,sans-serif" font-size="24" fill="#5366AB">L05：PV 量程／SV／品質／時間驗證</text>
 <text x="710" y="528.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#5366AB">→ 產生 input.valid；PV_MIN／MAX 不進 L04</text>
-<rect x="1610" y="230" width="450" height="400" fill="#EDF6F8" stroke="#9CBFC9" stroke-width="2"/><rect x="1610" y="230" width="450" height="52" fill="#16364B"/>
+<rect x="1610" y="230" width="450" height="400" fill="#F2F5FC" stroke="#9CBFC9" stroke-width="2"/><rect x="1610" y="230" width="450" height="52" fill="#5366AB"/>
 <text x="1626" y="266.9" font-family="Noto Sans CJK TC,sans-serif" font-size="26" fill="white">APP_PWM_OUTPUT（L05）</text>
 <circle cx="1610" cy="330" r="5" fill="#00778A"/>
 <text x="1622" y="325.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">MV1／MV2</text>
@@ -64,7 +64,7 @@
 <text x="710" y="799.15" font-family="Noto Sans CJK TC,sans-serif" font-size="21" fill="#16364B">SV／VALID／DT → Alarm；DI 可接 Logic 其他輸入</text>
 <text x="710" y="1037.6" font-family="Noto Sans CJK TC,sans-serif" font-size="24" fill="#5366AB" font-weight="700">L05：有效門檻越界，自動修正 MAX／MIN</text>
 <text x="710" y="1076.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#5366AB">目標政策；目前 blocked 邏輯待修改</text>
-<rect x="1610" y="810" width="450" height="280" fill="#EDF6F8" stroke="#9CBFC9" stroke-width="2"/><rect x="1610" y="810" width="450" height="52" fill="#16364B"/>
+<rect x="1610" y="810" width="450" height="280" fill="#F2F5FC" stroke="#9CBFC9" stroke-width="2"/><rect x="1610" y="810" width="450" height="52" fill="#5366AB"/>
 <text x="1626" y="846.9" font-family="Noto Sans CJK TC,sans-serif" font-size="26" fill="white">APP_DO_OUTPUT（L05）</text>
 <circle cx="1610" cy="890" r="5" fill="#00778A"/>
 <text x="1622" y="885.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#00778A">BOOL_COMMAND</text>
@@ -98,4 +98,14 @@
 <text x="40" y="1303.75" font-family="Noto Sans CJK TC,sans-serif" font-size="25" fill="#16364B">MV_MIN／MAX：Controller 功率界限；PWM low／high：輸出映射界限。兩者單獨設定，並非 PV 量程。</text>
 <text x="40" y="1347.6" font-family="Noto Sans CJK TC,sans-serif" font-size="24" fill="#546D7D">目前 FbPidOutput_t 沒有 min／max 欄位；不把尚未實作的範圍傳遞畫成已接通。</text>
 <text x="40" y="1391.45" font-family="Noto Sans CJK TC,sans-serif" font-size="23" fill="#546D7D">範例採 raw 溫度 PV；processed PV 須按轉換後領域重審。PWM／DO 仍共用既有組裝仲裁。</text>
+<circle cx="690" cy="330" r="5" fill="#00778A"/>
+<circle cx="690" cy="395" r="5" fill="#00778A"/>
+<circle cx="690" cy="485" r="5" fill="#5366AB"/>
+<circle cx="1350" cy="330" r="5" fill="#00778A"/>
+<circle cx="1350" cy="395" r="5" fill="#00778A"/>
+<circle cx="690" cy="890" r="5" fill="#00778A"/>
+<circle cx="690" cy="950" r="5" fill="#00778A"/>
+<circle cx="690" cy="1025" r="5" fill="#5366AB"/>
+<circle cx="1350" cy="890" r="5" fill="#00778A"/>
+<circle cx="1350" cy="1028" r="5" fill="#00778A"/>
 </svg>
