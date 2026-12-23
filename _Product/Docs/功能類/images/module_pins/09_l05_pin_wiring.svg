@@ -78,7 +78,8 @@
 <path d="M390,420 L460,420 L460,620 L650,620 L650,395 L870,395" fill="none" stroke="#00778A" stroke-width="4"/><polygon points="870,395 858,389 858,401" fill="#00778A"/>
 <path d="M460,620 L460,950 L750,950" fill="none" stroke="#00778A" stroke-width="4"/><polygon points="750,950 738,944 738,956" fill="#00778A"/>
 <text x="720" y="613.3" font-family="Noto Sans CJK TC,sans-serif" font-size="22" fill="#546D7D">VALID 先經 L05 品質／量程／時效驗證，再交 L04</text>
-<path d="M390,485 H610 V475 H690" fill="none" stroke="#5366AB" stroke-width="3" stroke-dasharray="10 7"/><polygon points="690,475 678,469 678,481" fill="#5366AB"/>
+<path d="M390,485 H690" fill="none" stroke="#5366AB" stroke-width="3" stroke-dasharray="10 7"/><polygon points="690,485 678,479 678,491" fill="#5366AB"/>
+<circle cx="610" cy="485" r="5" fill="#5366AB"/>
 <path d="M610,485 V1025 H690" fill="none" stroke="#5366AB" stroke-width="3" stroke-dasharray="10 7"/><polygon points="690,1025 678,1019 678,1031" fill="#5366AB"/>
 <path d="M390,550 H610" fill="none" stroke="#5366AB" stroke-width="3" stroke-dasharray="10 7"/><circle cx="610" cy="550" r="5" fill="#5366AB"/>
 <path d="M390,615 H610" fill="none" stroke="#5366AB" stroke-width="3" stroke-dasharray="10 7"/><circle cx="610" cy="615" r="5" fill="#5366AB"/>
